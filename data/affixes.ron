@@ -1,0 +1,28 @@
+// Magic-item affix tables. Used by items::generate_random_item to roll prefixes
+// and suffixes onto dropped equipment.
+//
+// Schema:
+//   prefixes: [(name, attack_bonus, defense_bonus), ...]
+//   suffixes: [(name, attack_bonus, defense_bonus), ...]
+//
+// "Very rare" items pull from the upper half of each list. Order matters — put
+// stronger affixes later if you want them gated to higher rarities.
+(
+    prefixes: [
+        (name: "Sharp", attack: 1, defense: 0),
+        (name: "Keen", attack: 2, defense: 0),
+        (name: "Cruel", attack: 3, defense: 0),
+        (name: "Wicked", attack: 5, defense: 0),
+        (name: "Iron-banded", attack: 0, defense: 1),
+        (name: "Hardened", attack: 0, defense: 2),
+        (name: "Steeled", attack: 0, defense: 3),
+        (name: "Adamantine", attack: 0, defense: 5),
+    ],
+    suffixes: [
+        (name: "of the Wolf", attack: 1, defense: 1),
+        (name: "of the Bear", attack: 0, defense: 2),
+        (name: "of the Lion", attack: 2, defense: 0),
+        (name: "of the Eagle", attack: 3, defense: 0),
+        (name: "of the Fortress", attack: 0, defense: 3),
+    ],
+)

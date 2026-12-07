@@ -1,0 +1,185 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang1033{\fonttbl{\f0\fswiss\fcharset0 Arial;}}
+\viewkind4\uc1\pard\f0\fs20 To: The esteemed masters of Light and Darkness\par
+From: the orbiting entity known only as Schwalke\par
+\par
+\par
+\tab Hail Stewart! Hail Pernotto!\par
+\par
+\tab Mark was kind enough to print out all of the correspondence of late. After looking over it, I figure I should put in my two cents.\par
+\par
+RE: JAVA\par
+\tab For ease of use, I think we should all use the same compiler. Don't ask me why, it just seems sensible.\par
+\tab Since my programming role is going to be somewhat diminished, I'll leave this debate open to y'all. Simply tell me what the decision is and I'll get with the program (or the programing language).\par
+\tab I hope the compiled Java Developers Journals will be of some use. I must admit that I bought it blindly. It just seemed like good ju-ju. It was sitting there on the shelf, radiating an auspicious air. \par
+\par
+TILES TILES TILES\par
+\tab Here is a rough list of the types of tiles we'll need\par
+\tab 1. Peoples/beings- which will include\par
+\tab\tab a. Characters\par
+\tab\tab b. Monsters\par
+\tab\tab c. Bosses\par
+\tab\tab d. Townspeople\par
+\tab\tab e. Animals\par
+\tab 2. Terrain-\par
+\tab\tab a. Trees\par
+\tab\tab b. Turf\par
+\tab\tab c. Mountains\par
+\tab\tab d. Water\par
+\tab 3. Infrastructure- these tiles will help build towns/dungeons\par
+\tab\tab a. Floor tiles\par
+\tab\tab b. Walls\par
+\tab\tab c. Roads & Bridges\par
+\tab 4. Items-scattered bits to be placed on top of 2 & 3\par
+\tab\tab including, but not limited to:\par
+\tab\tab a. Treasure chests, money bags\par
+\tab\tab b. Tables & chairs\par
+\tab\tab c. Columns\par
+\tab\tab d. Scattered debris\par
+\tab\tab e. Special weapons/armor/whatever\par
+\tab 5. Portals--these are trigger-exclusive tiles and may break the mold of 16x16\par
+\tab\tab a. castles\par
+\tab\tab b. keeps\par
+\tab\tab c. towns\par
+\tab\tab d. dungeon entrances\par
+\tab\tab e. doorways\par
+\tab\tab f. stairs\par
+\tab 6. Special tiles--I include this category blindly. I figure that if we need some special tiles to convey magic being used (like a fireball starting from the square in front of the hero and stopping with a special explosion animation on top of the bad guy).\par
+\tab 7. Superstructure tiles\par
+\tab\tab a. fonts\par
+\tab\tab b. borders\par
+\tab\tab c. inventory icons (like in Final Fantasy you might have a copper sheild and a iron hammer indicated in your inventory by sheild & hammer icons followed by a description)\par
+\par
+DOING THE MATH:\par
+\tab The thing that scares James most is the sheer number of tiles we'll need. So let's get a breakdown:\par
+\tab Heroes/Bosses/Townspeople will need at least 8 tiles\par
+\tab Monsters/Animals will need at least 2 tiles\par
+\tab We can use animations to convey rippling water or a windy forest or a flickering lantern, so those types get 2 tiles\par
+\tab Terrain & Scenery can be static and would only need 1 tile\par
+\tab Most Items would need only one tile, though it might be necessary to have an open treasure chest or something like that.\par
+\tab All walls and borders would need at least 6 tiles\par
+\tab The font will comprise about 102 tiles\par
+\par
+\tab Alright--that means about 3000 tiles and we'll have a playable game! Right? Hello... Guys?\par
+\par
+\tab So far, we have a meager number of tiles. I'm going to get cracking on it. If I crank out 8 a day, that'll be just under 500 by the end of July or roughly 1/3 of our minor goal by the end of Sept. I bet I can actually get closer to 1300 done by that time, but we'll see. My suggestion to y'all is to churn out tiles at your own pace. And sure, characters are fun to do, but time consuming--draw a column or a table or a candle or a floortile. Also conscript anybody you know to bust out some tiles.\par
+\tab And if you don't hve time for tile design, know that you do have time to write down ideas. Send me lists of monsters or items or whatever you'd like to see in tile format--at some point I will be strapped for ideas.\par
+\tab James has set a rough macrodesign goal of June 30. My goal will then be to have the font prepared by that time. If we could allocate money in the budget for dope and whataburgers I might be able to improve my tiles/day rate.\par
+\par
+RE: CORESPONDENCE\par
+\tab I've read your dense writ. Both of you.\par
+\tab CIRRICULUM VITAE\par
+\tab Out there is a CD-ROM of every book published for AD&D 2nd Ed. I'd like to see that. Some of the more obscure books like The Complete Rogues Guide or The Complete Book of Dwarves and things like that. But for right now I have a bunch of shit to pull from. I've been thinking about cities and maps a lot recently. Also, Geis has published a trillion books on Life in a Medieval Castle/Town/etc. I have a couple similar texts about life in ancient rome and life inancient egypt. Pulling from these will give ideas about who inabits certain towns, why they live there, why those towns exist, and the sort of culture that would permiate each little individual hamlet.\par
+\tab TOWNS/CITIES/HAMLETS: These are organisms organized on both the micro and macro scale. Every city has a system of towns that feeds it. Each town has a system of villages that in turn feeds the town.\par
+\tab On the smallest level, villages all provide a unique resource--fishing villages, farming villages--anyway, these villages should be simple and in game terms, exist for only one purpose. Perhaps they have an important shrine or access to some unique resource.\par
+\tab Towns then are centralized locations where goods can be stockpiled and manufactured. Sure, there will be a larger number of farmers in a town than in a village, but per capita, they will be less represented. A town would contain skilled labor and bureaucrats, dignitatries and magistrates, and a wider variety of services.\par
+\tab Cities in the middle ages were few and far between. They are super-towns. A strategic location is an important factor. The city exists because a ton of people live there, not vice versa.\par
+\tab One main dilleniation (besides who's there) between these three classes is: Population Density\par
+\par
+\tab Now I initially envisioned cities/towns/hamlets being spawned based on certain algorythms and placed across a randomly generated map. Perhaps it would be easier to have a set map (the bigger the better) with set cities/towns/hamlets.\par
+\tab Each of these population centers would be of four types: player-controlled, friendly, enemy and neutral.\par
+\tab Player-controlled cities/towns/hamlets should offer things for cheap or for free (perhaps every play-controlled hamlet would allow adventurers to stay in an inn for free or provide free food, and items and equipment would be at a deflated price).\par
+\tab Friendly and Neutral areas should be just like your standard-fare Nintendo RPG towns. You can enter, walk around, buy goods and services, etc.\par
+\tab Enemy cities/towns/hamlets should be a different story entirely. Have you ever killed a little girl in a town or castle in Ultima? City guards (who are tough cookies, let me tell you) pour out of the woodwork to come after you. THis is what entering an enemy city should be like. Your adventurers are not wanted. A hamlet might offer a poorly equipped militia, a town could have a formalized army and a city would be damn near impossible to enter (what with all those enemy adventurers guarding the city). Though ridiculous, adventurers should get powerful enough so that a handful of them could enter any city and send the guards packing. Early in the game though, there should be a heavy deterrent from entering an enemy's area.\par
+\par
+\tab Also know that every population center will exert an area of influence that will alter the encounter tables. What are the chances of a dragon's lair being 2 tiles from a city's walls?\par
+\par
+\tab CITIES: What's in them?\par
+\tab There should be a game concept like City Size in Civ. At a certain number, a hamlet becomes a town and a town will in turn become a city. You know how it goes. \par
+\tab This city size should reflect the numbers of: Peasants/NPCs and Shops within the city (from here on out, I will probably refer to all population centers as "cities"). Every city, no matter how small, should have a couple of peasants, an Inn and at least 1 other building. I dileniate between peasants and shopkeepers because every shop needs a keeper and these poor slobs shouldn't be considered part of the wandering population (because they wont wander).\par
+\tab The way I envision it, each city should contain this core (5 peasants, 2 shopkeepers, 1 Inn, 1 otherbuilding). That is a city size 1. For every increase in city size, there should be an increase in #peasants and #shops/keepers. For instance, a city size 5 would have 9 peasants walking around (5 initial + 4 for city size), an Inn and 5 other shops (1 initial + 4 for city size).\par
+\tab Now that I have actually done the metrics, the weakness I see in this system is how quickly we'll run out of buildings--we don't want every large city to be the same. One way around this is by having a long list of buildings (# of buildings > max. city size). Another way is by changing the incrementation system (maybe an extra building at 1,3,5,7,9,11...).\par
+\tab If we are going to design each city, this will be less of a problem, but we'll need some system to allow AI cities to grow and shrink.\par
+\tab SHOP TYPES:\par
+\tab Armorer- buy armor\par
+\tab Advanced Armorer- buy advanced armor (+1, +2)\par
+\tab Weaponer-\par
+\tab Advanced Weaponer-\par
+\tab Blacksmith-can forge unique weapons\par
+\tab Shrine-pray/meditate/resurection\par
+\tab Hospital-get healed, cure poison\par
+\tab Surgeon-???\par
+\tab Hotel or Inn-save game\par
+\tab Sage-learn magic--there could be a sage for every magical sphere\par
+\tab Herb Shop-buy spell components\par
+\tab Magic Smith-can forge unique magical items\par
+\tab Grocery-buy food\par
+\tab Outfitters-buy wilderness kits (tents, torches)\par
+\tab Guild-buy technological items (sextant, gems, keys)\par
+\tab Bar-booze and info\par
+\tab Stables-mounts\par
+\par
+\tab Alright, that's 17 shop types. Y'all can probably help expand that list to 25. If there is a different sage for every sphere of magic, that number will get close to 40. Plus, there will be specialty/unique shops--seers, witches, gambling dens, people with info, whatever might be useful.\par
+\tab Also, there might be various dungeon types (dungeons, thieves' dens, goblin hovels, etc.) located within cities. Also think about garrisons and prisons that might be located within a city. Or a merchant's stand who will buy found items.\par
+\tab A note about the various smiths: I have included them because I think they can be used as an impetus for high adventure! Find a special ore and the blacksmith will make you a special weapon. Find a diamond & a branch from a special tree and the magic smith could make a Staff of Light (no cost for a light spell) or something like that.\par
+\tab A special note about magicsmiths: Magic users are always having problems in combat. At low levels they are easy targets who don't have a lot of spells to choose from & they run out of MP's quick if the player relies on them heavily. At higher levels, magic spells are too powerful to be wasted on low-level monsters. Also, there are spells that are always being used--light, turn undead, magic missile, fireball, lightning, whatever. If a spell component system is used, magic users become the most expensive PCs. Perhaps there could be a system where the adventuring party might get info about how to make a Staff of Infinite Light or a Staff of Fire. Then they can track down info on how to get these items. Then they can pay a magic smith to create the item. Hence, a high level mage won't have to fritter away all his MPs on those pissy little fireball spells.\par
+\tab And while I'm speaking of wizards and weapons--D&D, all of the Nintendo RPGs, et al. exclude magic users from all weapons except staff and dagger. Fair enough; they use the arcane arts and not the martial arts. But look at Gandalf--he uses a sword, a magic sword! So why can't the PC's mage use on too? \par
+\tab I think in our setting, the sword is ubiquitous. Any person who would venture outside of the city walls would have one for protection (his sidearm). I'd like to see magic users able to weild a Short Sword (or Sword if we're that general) and/or magic swords (ie. swords with names, not the buyable Sword +1). Chew on that.\par
+\tab Of course, there are some classes (of the 48 total PC classes) that should be disallowed from the ever-present sword. A preist wouldn't use a sharp weapon. A "white" mage (from Final Fantasy) would probably fit into the "preist" general category. This is just something to think about.\par
+\par
+\tab MORE CITIES??? GRRRRR.............\par
+\tab Also think about who would be in the cities.\par
+\par
+\tab I've mentioned peasnts and shopkeepers. Peasants are the wanderers in the towns. Many of them say inane things ("Hello."), and some are just generally useful ("welcome to [thistown], stranger."; "the [shopkeeper] sells [item] for less than in [anothertown]"). Shopkeepers are self-explanitory.\par
+\tab Then, there will be specific NPCs who have a purpose. These should be added on top of the set number of peasants. THey can look like peasants, but should fufill a function (tells the location of an item or town, reveals a seceret peice of info). Talking to these specific NPCs could activate a trigger (now the Lute of Jago can be located near the Volcano of Krakoom; now Pirate Pete lurks along the shores of the Blue Dragon Sea).\par
+\tab Then, there will be necessary NPCs. Shopkeepers fall into this category. Every castle needs a king. Every town needs a prefect. Every keep will have a garrison. Every garrison will have a commander.\par
+\par
+\tab WHAT DO THESE BUILDINGS LOOK/ACT LIKE?\par
+\tab The ultima & dragon warrior series handles towns and buildings in a certain way. Final Fantasy and Destiny of an Emporer handle them in another. All of these series have trigger icons on the overland map that spawn the city map. \par
+\tab DW & Ultima: The shops and buildings are actually part of the map.\par
+\tab DofE & FF: Within the towns are building with heraldic symbols next to doorways.THe doorways are active triggers that spawn a new map (ie. the inside of the building).\par
+\par
+\tab How are we going to do this? I think the second method looks better. I also think it will be time-saving (have a set number of floorplans--2 to 4--for each shop; this will give a little bit of variety).\par
+\par
+\tab ALRIGHT, ALRIGHT ENOUGH ABOUT THE GOLDARN CITIES!\par
+\tab PROLIFERATION OF ARMOR AND MAGIC ITEMS:\par
+\tab In the D&D system (which includes the excellent Gauntlet-type game Baulder's Gate for the PS2), there is a huge variety of armor types. In the more simplified NES games, the extent is Body Armor (cloth, leather, chain, plate), Sheilds (wood, iron) and Helms (bandana, wood, iron). In fact, only Final Fantasy gets a specific as helms. In the more advanced systems, there are gauntlets, rings, cloaks and all sorts of things that make up a suit of armor.\par
+\tab In Baulder's Gate, one minor goal is to collect the entire full-plate +3 armor to make your character look oh so cool. In other graphics intensive games (like Everquest, Baulder's Gate), your character actually looks different depending on what items he's wearing. This might be too much for 16x16 bmps, but I don't think that should stop us from having ornate armor.\par
+\tab Just think: every PC would have these sectors:\par
+\tab 1) Head\par
+\tab 2) L Hand\par
+\tab 3) R hand\par
+\tab 4) Body\par
+\tab 5) Back\par
+\tab 6) wrists\par
+\tab One hand would have to be kept free for a weapon, but some classes (rangers) might use 2 weapons. Fighters might use a sheild. Gauntlets (on the wrists) could add a slight armor bonus but make it impossible to use ranged weapons. Magic users (who wouldn't have a sheild or an extra weapon or gauntlets) could wear a ring (on a hand) or bracelets (on the wrist) ot hold an orb in their free hand. The head could hold a variety of helms (some magic for magic user/ fighters like paladins or druids) or magic hats (a magic hat might add a few MPs or increase the power of a spell or spells from a certain sphere). Body armor is just like any game. Back could hold cloaks or robes (defensive bonuses, magic bonuses, special spells like a cloak of invisibility)--maybe they could even hold a standard or other specific items.\par
+\tab Also, there should be cursed items that confer disadvantages. A special hat might make the party more likely to be attacked. A special sword might be a sword -2. The cused backbiter spear would do as much damage to weilder as it would to the defender.\par
+\tab In Ultima 2, there is a weapon for the mage--the wand. This is a powerful weapon--esentially a magic bow. It shoots a projectile (assumed to be magical) that does a ton of damage. It costs 6500GP (a sword costs 400GP).\par
+\tab Another cool system is in Master of Magic (Mark--remind me and I'll get you a copy). Each hero has 3 slots for magic weapons/items. Depending on the class of the hero, different items are allowed (I think the categories are Weapons, Sheilds, Rings, Wands, Misc). Sometimes these slots are either/or (ie. Blorgath the Battle Mage can have 1)sword or wand; 2)sheild or ring; 3)ring or misc).\par
+\tab Also consider a max load statistic. In addition to the 6 slots above (which presumably everybody would have), there should be a limit to # of items carried. This could be based on Strength or something like that.\par
+\par
+\tab REACHING HALLMARKS\par
+\tab I've been playing Ultima2 recently, and it has one really cool aside that other RPGs don't. Just like any other RPG the goal is to find items/kill monsters/gain experience. But, the storyline is that your PC (the leader of your party) is trying to acheive Avatarhood. Once an avatar, a range of weapons is available (sword of valor, armor of honor) and the game can be beaten (ie. the final enemy is triggered--I haven't got this far).\par
+\tab So, how do you acheive avatarhood? Well, I'm glad you asked.\par
+\tab There are 8 virtues (each character class is a paragon of one virtue). You have to find the 8 stones. The stones allow admittance to the shrine of each virtue. Talk to each oracle and you become an avatar of that virtue. But your actions determine your stature.\par
+\tab For instance:Giving alms to the poor increases your Compassion; Killing monsters increases your Valor; Talking to everybody (ie. everybody you see when you see them, even if it's redundant) increases your Humility; Paying the blind merchants the correct price (yes you can rip 'em off) increases your Honesty; Meditating at all 8 shrines often (you can meditate for 1, 2 or 3 hours) increases your Spirituality; etc.\par
+\tab I just think it's cool that your actions effect the outcome of the game.\par
+\par
+\tab SPHERES OF MAGIC\par
+\tab There's nothing worse than generic magic--every character has access to all spells and is only limited by casting ability. How boring.\par
+\tab But you know what else is boring? Univentive magical spheres. James and I had a phone conversation about this. The last thing he wants is magic based on the elements (earth air fire water). Plus, everything in this game is based on a system of 12's, right? So then there should be 12 magic spheres. What are they? Here are some things I've been toying around with:\par
+\tab 1) Psychotropic: These are all energy-based spells--mag missile, etc.\par
+\tab 2) Elemental: all things elemental--fire, ice, lightning, earth-to-mud\par
+\tab 3) Healing: 'nuff said--heal, resurect, cure\par
+\tab 4) Divination: informative spells--search (to circumvent poison or traps), overland/dungeon maps\par
+\tab 5) Transportation: 'nuff said--blink, exit, teleport\par
+\tab 6) Mental: all mind-affecting spells--confuse, sleep, possession\par
+\tab 7) Holy: Religious-type spells--turn undead, bless\par
+\tab 8) Disease: like Gypsy curses--wither, rot, poison, plague\par
+\tab\par
+\tab What are some other realms?\par
+\tab I know James is working on the specifics, but here's my two cents worth anyway. Once we have these realms decided (end of June, right?), I'll be able to contribute a ton of spells. Somewhere in my garage I might have the complete book of spells for the Rollmaster game (why? I never bought anything else from west end games). I have other resources to rip-off as well. \par
+\tab SPELL COMPONENTS\par
+\tab In Ultima 2 you have to constantly restock your supply of magical herbs. I think there are ten total herbs (some are very rare and Fungus has to be found). Your spell book contains recipes for these spells. People will tell you recipes for spells, then you have to go to the magic shop to have that recipe inscribed in your book.\par
+\tab I like the spell component system (though I think ours should be more detailed). As a game aspect, what do y'all think?\par
+\par
+\par
+\tab Alright already, I cannot type any more. Read, respond, enjoy.\par
+Mike\par
+\tab\par
+\par
+\tab SPECIALIZED CITIES\par
+\par
+\tab Vegas\par
+\tab Magic\par
+}
+ 

@@ -1,0 +1,65 @@
+// Ships into Ostia. One manifest docks per season; it rotates what Galenus the
+// Portmaster has on his shelves, gives Cassia the dockhand something new to
+// talk about, and sometimes brings cargo that never reaches the shelves at all.
+//
+// This is the slow way the wider world enters the game. You meet Tarraco and
+// Alexandria as names on a manifest and goods in a shop long before there is
+// any road to them — which is how a port actually works, and how a second city
+// should feel earned when it lands.
+//
+// Schema: see `entities::CargoTable`.
+//   ports[].goods       item keys added to Galenus's stock for the season
+//   ports[].news        what Cassia says came in
+//   ports[].weight      relative frequency
+//   contraband          pool the fence draws from when a run is dirty
+//   contraband_chance   percent chance any given season's ship is carrying
+(
+    ports: [
+        (
+            name: "Tarraco",
+            region: "Hispania",
+            goods: ["hispanic_steel", "silver_ingot"],
+            news: "\"Tarraco run came in on the tide. Steel and silver out of the Hispanic mines - the smiths there temper a blade harder than anything Marcus can manage over a Vicus forge, and they know it, and they price it accordingly.\"",
+            weight: 25,
+        ),
+        (
+            name: "Massilia",
+            region: "Gaul",
+            goods: ["amber_bead", "gaulish_mail"],
+            news: "\"Massilia, out of Gaul. Amber off the northern routes and a crate of their mail - say what you like about Gauls, they worked out how to link iron rings before anyone here did, and we have been buying it off them ever since.\"",
+            weight: 25,
+        ),
+        (
+            name: "Carthago",
+            region: "Africa",
+            goods: ["ivory_charm", "numidian_hide"],
+            news: "\"African run, Carthago. Ivory and Numidian hides off the caravan roads. Took eleven days and they lost a man to the weather, which the captain mentioned exactly once and has not mentioned since.\"",
+            weight: 22,
+        ),
+        (
+            name: "Alexandria",
+            region: "Egypt",
+            goods: ["alabaster_vial", "scribes_rod"],
+            news: "\"Alexandria. Glass so thin you can read through it, and one of their scribes' rods - the priests there carry them and will not say what for. Galenus took the lot before it was off the plank.\"",
+            weight: 18,
+        ),
+        (
+            // Cassia's overdue galley from the very first thing she ever said.
+            // Arriving eventually is better than being a permanent tease.
+            name: "Tarraco",
+            region: "Hispania (overdue)",
+            goods: ["hispanic_steel", "silver_ingot", "amber_bead"],
+            news: "\"That overdue galley finally made harbour - the one I told you about. Pirates near the Balearics, exactly as the captain feared, except they ran and he did not. Cargo is short by a third and he is drinking like a man who has decided not to think about it.\"",
+            weight: 10,
+        ),
+    ],
+    // Goods that never clear inspection. Sinister in Mike's sense: not evil,
+    // just off the books.
+    //
+    // Nothing here may also appear in a legitimate shop's wares. The pearl used
+    // to sit in both this list and Galenus's stock, which meant buying one
+    // honestly and reselling it cost you standing for a transaction nobody
+    // could object to. Pinned by a test in entities.rs.
+    contraband: ["unstamped_silver", "sicarii_blade"],
+    contraband_chance: 40,
+)

@@ -1,0 +1,118 @@
+// Curated mapping from game sprite keys -> source tile filenames in
+// tools/tsp-extract/extracted/. Edit this file freely; re-run
+// `tools/atlas-pack/` to regenerate assets/tiles.png and data/sprites.ron.
+//
+// Source: Mark's curation paste (2026-05-15) of Mike Schwalke's .tsp tiles.
+// Resolutions for the 6 unresolved items from that paste are noted inline.
+{
+    // ----- Player -----
+    "player": "schwalke.tsp/tbr00_yoko_tile033",
+
+    // ----- Named NPCs (matching data/npcs.ron) -----
+    "npc_aulus":     "schwalke.tsp/tbr00_yoko_tile016",
+    "npc_cornelia":  "schwalke.tsp/tbr00_yoko_tile088",
+    "npc_quintus":   "schwalke.tsp/tbr00_yoko_tile063",
+    "npc_marcus":    "schwalke.tsp/tbr00_yoko_tile056",
+    "npc_lucius":    "schwalke.tsp/tbr00_yoko_tile084",
+    "npc_sextus":    "schwalke.tsp/tbr00_yoko_tile001",
+    "npc_drusus":    "schwalke.tsp/tbr00_yoko_tile032",
+    "npc_rumgagger": "newchars.tsp/tbr00_Tiles1_tile000",
+    "npc_marcellus": "newchars.tsp/tbr00_Tiles1_tile028",
+
+    // ----- Future-content faces -----
+    "npc_priest":    "schwalke.tsp/tbr00_yoko_tile004",
+    "npc_guard":     "schwalke.tsp/tbr00_yoko_tile011",
+    "npc_man_blue":  "newchars.tsp/tbr00_Tiles1_tile006",
+    "npc_woman_red": "newchars.tsp/tbr00_Tiles1_tile007",
+    // Duplicate `npc_child` resolved: keep tile069 as canonical, split tile113 as a second variant
+    "npc_child":   "schwalke.tsp/tbr00_yoko_tile069",
+    "npc_child_2": "schwalke.tsp/tbr00_yoko_tile113",
+
+    // ----- Monsters (matching data/monsters.ron) -----
+    "wolf":             "schwalke.tsp/tbr00_yoko_tile095",
+    "dire_wolf":        "schwalke.tsp/tbr00_yoko_tile098",
+    "skeleton":         "schwalke.tsp/tbr00_yoko_tile105",
+    "zombie":           "schwalke.tsp/tbr00_yoko_tile112",
+    "cornelia_villain": "schwalke.tsp/tbr00_yoko_tile090",
+    // `rax` deferred: will render as `dire_wolf` with a color tint (Mike's palette-swap trick) until/unless a bespoke tile is drawn.
+    // `vespera`: Mark picked a real 16x16 wraith from yoko (replacing the earlier palette-swap of cornelia_villain).
+    // The 32x32 schwalke/Tiles38_tile000 he originally labeled doesn't fit the 16x16 atlas — excluded.
+    "vespera":          "schwalke.tsp/tbr00_yoko_tile040",
+
+    // ----- Terrain -----
+    "grass":            "newchars.tsp/tbr01_FlrTiles_tile002",
+    "street":           "schwalke.tsp/tbr02_oaktree_tile035",
+    // Duplicate `water` resolved: keeping the schwalke/oaktree version (in the main project, alongside the other oaktree terrain).
+    "water":            "schwalke.tsp/tbr02_oaktree_tile029",
+    "dungeon_entrance": "newchars.tsp/tbr01_FlrTiles_tile005",
+    "stairs_down":      "schwalke.tsp/tbr02_oaktree_tile053",
+    "stairs_up":        "schwalke.tsp/tbr02_oaktree_tile055",
+    "well":             "newchars.tsp/tbr01_FlrTiles_tile013",
+    "door_closed":      "schwalke.tsp/tbr02_oaktree_tile008",
+    "door_open":        "schwalke.tsp/tbr02_oaktree_tile018",
+
+    // ----- Trees -----
+    "tree_bushy":     "schwalke.tsp/tbr02_oaktree_tile060",
+    "tree_evergreen": "schwalke.tsp/tbr02_oaktree_tile061",
+    "tree_flowering": "schwalke.tsp/tbr02_oaktree_tile062",
+    // Duplicate `tree_spooky` resolved: keeping the schwalke/oaktree version (same project as the other tree variants — consistent style).
+    "tree_spooky":    "schwalke.tsp/tbr02_oaktree_tile058",
+
+    // ----- Walls -----
+    // Duplicate `wall` resolved: tile001 is the generic `wall`; tile002 promoted to `wall_brick` as a variant.
+    "wall":       "schwalke.tsp/tbr02_oaktree_tile001",
+    "wall_brick": "schwalke.tsp/tbr02_oaktree_tile002",
+
+    // ----- Floor variants -----
+    "floor_inn":      "schwalke.tsp/tbr02_oaktree_tile000",
+    "floor_armorer":  "newchars.tsp/tbr01_FlrTiles_tile009",
+    "floor_weaponer": "newchars.tsp/tbr01_FlrTiles_tile022",
+    "floor_crypt":    "schwalke.tsp/tbr02_oaktree_tile049",
+    // Two colours, both near-white, no pattern at all — so the tint decides
+    // what the floor looks like and nothing fights the sprites standing on
+    // it. The textured alternatives in Mike's set are all high-contrast
+    // black-and-white patterns (every neutral tile in the trove measures a
+    // standard deviation over 100), which is a busy floor, not a grey one.
+    "floor_generic":  "newchars.tsp/tbr01_FlrTiles_tile019",
+
+    // ----- Wired 2026-09 (Phase 21) -----
+    // Found by re-running tools/tsp-extract over both .tsp projects and
+    // reading the contact sheet: 305 tiles extracted, only ~42 had ever been
+    // curated. Everything below was already in Mike's art and was sitting
+    // unused while the game rendered palette-swapped stand-ins for it.
+    "great_bear":    "schwalke.tsp/tbr00_yoko_tile099",  // an actual bear
+    "campfire":      "schwalke.tsp/tbr00_yoko_tile102",  // an actual fire
+    "brigand":       "schwalke.tsp/tbr00_yoko_tile034",  // rough, hooded
+    "npc_fence":     "newchars.tsp/tbr00_Tiles1_tile029",// dark, hooded
+    "npc_aemilia":   "newchars.tsp/tbr00_Tiles1_tile032",// blue headscarf
+    // No shovel in Mike's art. This is a bundle on the ground — it reads as
+    // "something was left here", which is the whole job of a ground item.
+    "ground_item":   "schwalke.tsp/tbr01_Tiles4_tile006",
+
+    // ----- Wired 2026-09 (Phase 27) -----
+    // Mike's terrain doc ("terrain types.rtf") lists Mountains: slow/rocky
+    // footing, impassible, hills, gray rocks. This is the grey jagged rock
+    // tile from that set — the cliff at the south end of the fields, and the
+    // first impassable terrain in the game that isn't a wall or a tree.
+    "cliff":         "schwalke.tsp/tbr02_oaktree_tile051",
+
+    // ----- The barrow's dead (Phase 29) -----
+    // Chosen for silhouette, not colour: a sheet-white ghost, a crowned figure
+    // in black, and a low green blob read apart from each other and from the
+    // skeleton at a glance, without depending on hue.
+    "barrow_wight":  "schwalke.tsp/tbr00_yoko_tile103",  // a ghost
+    "barrow_lord":   "schwalke.tsp/tbr00_yoko_tile094",  // crowned, robed, dark
+    "grave_slime":   "schwalke.tsp/tbr00_yoko_tile086",  // a low green mass
+
+    // ----- The den's alpha (Phase 31) -----
+    // A pale quadruped, so she reads apart from the brown wolf and the
+    // red-brown dire wolf by brightness rather than hue.
+    "wolf_matriarch": "schwalke.tsp/tbr00_yoko_tile098",
+
+    // ----- Under the cliff (Phase 33) -----
+    // The `huge_` prefix is a packer instruction: this one is doubled and
+    // sliced into four quadrants, and the game draws it as a 2x2 block. It is
+    // the only thing in the game bigger than one tile, which is the entire
+    // point of it — you can see what you have walked into from across a room.
+    "huge_undercroft": "schwalke.tsp/tbr00_yoko_tile110",
+}

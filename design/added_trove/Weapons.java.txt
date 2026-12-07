@@ -1,0 +1,126 @@
+//Ver X.x.1 (example) Weapons.java - Mark Pernotto - Jun20 2003
+//Program to convince James of the coolness of Named unique weapons
+
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class Weapons extends JFrame
+{
+	//objects needed to post to the frame - I am the worst at naming
+	//objects that have relevance to what it is doing.
+	private JButton makeWeapon;
+	private JTextField displayWeapon;
+	
+	public Weapons()
+	{
+		//this refers to what goes on the title bar of the program
+		super("Weapon Generating Program");
+		
+		//these three string arrays just contain names for whatever 
+		//adjetives, weapons, and what nots.  Again, I apologize for 
+		//the terrible object names.  I don't apologize for the weapon
+		//names, however.  They are declared final because they are
+		//constants, and need to be, because we refer to them in a 
+		//method with a scope issue below.
+		final String prefixes[] = {"Shining", "Glimmering", "Glowing",
+			"Holy", "Powerful", "Magnanamous", "Tristan's",
+			"Hurtful", "America's", "Von Beeden's", "Fearless"};
+			
+		final String weapons[] = {"Knife", "Sword", "Ring", "Wand",
+			"Mace", "Bong", "Scythe", "Broomstick", "Toothbrush",
+			"Gloves", "Spear"};
+			
+		final String places[] = {"Alkazaar", "Might", "Truth", 
+			"those Represented", "Old", "Possibility", "Magic",
+			"the Diseased", "Time", "the Fearful", "the Undead"};
+			
+		//All objects get added to this below, the container.  Since 
+		//we only have one container in this program, we only need one
+		//container.  setLayout determines how the information added
+		//to the container gets laid out.  There are lots of different
+		//layouts, and ways to create your own.
+		Container container = getContentPane();
+		container.setLayout(new FlowLayout());
+		
+		//It is just this easy to make a button.  You can also make a 
+		//new JButton using different parameters.  Check out the docs 
+		//on it.
+		makeWeapon = new JButton("Make a New Weapon");
+		//Okay, ActionListener is just basically a way of telling 
+		//the program to pay attention to when this button is pressed
+		//In other words, make something happen when the button is 
+		//pressed.
+		makeWeapon.addActionListener(
+			
+			//I can define this function here and now because it gets
+			//run at run time.  I actually save time by doing this.
+			//Keep in mind, all of this is in the addActionListener
+			//parameter.
+			new ActionListener()
+			{
+				public void actionPerformed(ActionEvent actionEvent)
+				{
+					//These strings actually hold what will be 
+					//displayed.  An integer to hold the random number
+					//is also needed.
+					String prefix, weapon, place;
+					int count;
+					
+					//These are the statements where Java wants those
+					//arrays declared above to be named final.
+					//Note I also know I am going to get a number 
+					//between one 0 and 1 every time, Math.random()
+					//supplies me with a decimal number, then I 
+					//multiply it by 11(the number of array positions, 
+					//and an integer always gets returned.
+					count = (int) (Math.random() * 11);
+					prefix = prefixes[count];
+					
+					count = (int) (Math.random() * 11);
+					weapon = weapons[count];
+					
+					count = (int) (Math.random() * 11);
+					place = places[count];
+					
+					//Everything gets put together they way it should
+					//look in the JTextField; don't worry that we 
+					//haven't designed it yet, that comes next.
+					displayWeapon.setText(prefix + " " + weapon + 
+						" of " + place);
+						
+				}
+			}
+		);//Ultra-important; closed the addActionListener function call
+			
+			//added the button to the container
+			container.add(makeWeapon);
+			
+			//make a new JTextField, initialize it, and make sure
+			//no one else can edit the words inside.
+			displayWeapon = new JTextField(25);
+			displayWeapon.setEditable(false);
+			
+			//add the JTextField object to the container.
+			container.add(displayWeapon);
+			
+			//set the size for the frame, and allow it to be viewed
+			setSize(375, 125);
+			setVisible(true);
+			
+	}
+	
+	//this is actually where the program starts; the main function 
+	//always gets called first.  Remember in C++ how it was always
+	//void main(void)?  Or int main(), depending on your teacher?
+	//main is almost always public static void main(String args[])
+	//there is even a web site called publicstaticvoidmain.org.  Geeks.
+	public static void main(String args[])
+	{
+		//make an object of your class
+		Weapons generator = new Weapons();
+		
+		//allow your window to close.
+		generator.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	}
+}

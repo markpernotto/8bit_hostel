@@ -1,0 +1,93 @@
+// Roadside encounters — the things you find burning a fire off the Ostia road.
+//
+// The player sees an unidentified fire from a distance (see `EncounterSite`
+// in components.rs); what it actually is only resolves when they come upon it.
+// That gap is the whole point: a fire on the horizon might be a pilgrim or it
+// might be brigands, and you don't know until you're close enough to matter.
+//
+// Schema: see `entities::EncounterDefRaw`.
+//   reveal  — shown the moment the player comes upon the site
+//   outcome — what happens after the reveal:
+//               Talk                 flavor / news, nothing mechanical
+//               Ambush(monsters:)    hostiles spawn around the fire
+//               Loot(...)            gold and components, then the site is spent
+//   weight  — relative seeding frequency. Higher = more common.
+[
+    (
+        // The one roadside offer that moves you toward the open order rather
+        // than away from it — otherwise every choice on the road is a slide in
+        // one direction and the axis is really just a counter.
+        key: "shrine_keeper",
+        reveal: "A roadside shrine, barely more than a niche and a slab, and a woman feeding its little fire out of her own kindling. \"Nobody pays me to do this. Somebody has to.\" She nods at the offering bowl without asking for anything. \"For whoever comes after you, more than for the god.\"",
+        outcome: Offer(
+            accept: "You put coin in the bowl and help her bank the fire against the wind.",
+            alignment: 15,
+            effect: Gold(-12),
+        ),
+        weight: 12,
+    ),
+    (
+        key: "pilgrim",
+        reveal: "An old man in a road-stained cloak looks up from a small fire and lifts an empty hand. \"Peace, traveler. I walk to Ostia to see the sea before I die. There is nothing on this road worth robbing me for, which is the only armour a poor man needs.\" His pack is thin and it is four days to the coast.",
+        outcome: Offer(
+            accept: "You leave him most of what you were carrying to eat.",
+            // Doing right costs you something; the secret offers on this road
+            // all *give* you something. That asymmetry is the moral texture.
+            alignment: 10,
+            effect: Gold(-6),
+        ),
+        weight: 25,
+    ),
+    (
+        key: "drover",
+        reveal: "A woman squats by a cookfire with a dozen goats bedded down around her - eleven, she keeps counting, and then eleven again. \"One's in the ditch and I can't leave the rest to go after it. You've the look of someone who's been walking anyway.\"",
+        outcome: Offer(
+            accept: "You go down into the ditch after the goat. It objects. You win.",
+            // No coin either way — the cost was the detour off the road, which
+            // is the same cost every fire on this road charges.
+            alignment: 8,
+            effect: Gold(0),
+        ),
+        weight: 20,
+    ),
+    (
+        key: "brigands",
+        reveal: "Three men around a fire, and they are already standing. One of them kicks dirt over the flames, which tells you they have done this before and would rather not be seen doing it again.",
+        outcome: Ambush(monsters: ["brigand", "brigand", "brigand"]),
+        weight: 22,
+    ),
+    (
+        key: "wreck",
+        reveal: "A cart lies on its side, one wheel still slowly turning. The fire beside it has burned down to embers, and whoever built it is not here. Neither, you notice, is any body.",
+        outcome: Loot(gold_min: 15, gold_max: 45, components: ["brimstone", "platinum_sliver"]),
+        weight: 15,
+    ),
+    (
+        key: "witches",
+        reveal: "Two women tend a fire that burns a colour fire should not burn. Neither looks at you. \"We know,\" says the older one, to nobody. \"We know already.\" The younger one holds out a stoppered horn without turning her head. \"For the road. It costs what it costs, and not in coin.\"",
+        outcome: Offer(
+            accept: "You take the horn.",
+            // Not evil — secret. Accepting something from women the temple
+            // does not license moves you out of the sanctioned order.
+            alignment: -12,
+            // Someone already keeping secrets gets taught instead of given a
+            // trinket. The gate is in State::learn_sphere, so a righteous
+            // player still meets them and still gets the horn — they just
+            // don't get the other thing.
+            effect: TeachShadow,
+        ),
+        weight: 10,
+    ),
+    (
+        key: "sect",
+        reveal: "A man in undyed wool stands to greet you with both arms open, which on an empty road is either courage or a trap. \"Brother! Sit. The Twelve are not so far apart as the priests would have you believe, and I have bread.\" Behind him, half a dozen faces turn toward you at once. \"Take the mark with us. It asks nothing you would miss, and it gives what the temple charges for.\"",
+        outcome: Offer(
+            accept: "They mark your forearm with ash and thumb.",
+            // The deepest shift on the road: an initiation is a standing
+            // affiliation, not a one-off transaction.
+            alignment: -20,
+            effect: MaxHp(3),
+        ),
+        weight: 8,
+    ),
+]

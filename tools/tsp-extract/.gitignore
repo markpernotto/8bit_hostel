@@ -1,0 +1,6 @@
+# Regenerable artifacts of tsp-extract.
+# The .tsp sources live in design/added_trove/ and are committed; everything
+# below can be reproduced by re-running the tool + contact-sheet.sh.
+target/
+extracted/
+curation.html

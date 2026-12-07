@@ -1,0 +1,380 @@
+// Static NPC definitions. Items in shop wares referenced by key from data/items.ron.
+// Marcellus the travelling merchant is event-spawned — defined in code (entities.rs).
+//
+// Schema: see `entities::NpcDefRaw`.
+//   - color: (r, g, b) in 0-255
+//   - interaction variants: Talk, InnKeeper, Shop, Forge, Rumgagger, Pawnbroker
+//   - Shop wares: list of item keys
+//   - Forge recipes: inline (recipe components by display name; matched against inventory)
+[
+    (
+        map: Inn,
+        pos: (40, 25),
+        glyph: '@',
+        sprite: Some("npc_quintus"),
+        color: (0, 200, 200),
+        name: "Quintus the innkeeper",
+        dialogue: "Hail, traveler. Bed's yours for the night - and nights are how a season turns, if you're waiting on one.",
+        interaction: InnKeeper(cost: 2),
+    ),
+    (
+        map: Inn,
+        pos: (35, 25),
+        glyph: 'r',
+        sprite: Some("npc_rumgagger"),
+        color: (180, 60, 50),
+        name: "Rumgagger",
+        dialogue: "*hic* Stranger! You have a kind face and a heavier purse than mine.",
+        interaction: Rumgagger(drink_cost: 3),
+    ),
+    (
+        map: Inn,
+        pos: (45, 25),
+        glyph: '@',
+        sprite: Some("npc_drusus"),
+        color: (180, 150, 100),
+        name: "Drusus the Trader",
+        dialogue: "Drusus eyes your bag. \"What've you got, friend? I pay half of fair, take it or don't.\"",
+        interaction: Pawnbroker(rate_pct: 50),
+    ),
+    (
+        map: Weaponer,
+        pos: (40, 25),
+        glyph: '@',
+        sprite: Some("npc_marcus"),
+        color: (220, 80, 60),
+        name: "Marcus the weaponer",
+        dialogue: "I forge what cuts.",
+        interaction: Shop(wares: ["wooden_club", "iron_dagger", "short_sword", "bronze_axe"]),
+    ),
+    (
+        map: Weaponer,
+        pos: (44, 25),
+        glyph: '@',
+        sprite: Some("npc_sextus"),
+        color: (255, 200, 100),
+        name: "Sextus the Magicsmith",
+        dialogue: "Bring me what's rare and I'll bind it.",
+        interaction: Forge(recipes: [
+            (
+                name: "Solar Blade",
+                required_components: ["Cut Ruby", "Brimstone"],
+                output_slot: RHand,
+                output_atk: 9,
+                output_def: 0,
+                output_price: 60,
+            ),
+            (
+                name: "Wolf-bound Cuirass",
+                required_components: ["Wolf fang", "Moonstone"],
+                output_slot: Body,
+                output_atk: 0,
+                output_def: 7,
+                output_price: 50,
+            ),
+            (
+                name: "Stormwarden Helm",
+                required_components: ["Brimstone", "Rune of Wards"],
+                output_slot: Head,
+                output_atk: 1,
+                output_def: 5,
+                output_price: 70,
+            ),
+            (
+                name: "Soulstone Cloak",
+                required_components: ["Uncut Emerald", "Rune of Strength"],
+                output_slot: Back,
+                output_atk: 1,
+                output_def: 5,
+                output_price: 80,
+            ),
+            (
+                name: "Bracers of the Eagle",
+                required_components: ["Platinum sliver", "Chipped Sapphire"],
+                output_slot: Wrists,
+                output_atk: 3,
+                output_def: 3,
+                output_price: 90,
+            ),
+        ]),
+    ),
+    (
+        map: Armorer,
+        pos: (40, 25),
+        glyph: '@',
+        sprite: Some("npc_lucius"),
+        color: (180, 180, 200),
+        name: "Lucius the armorer",
+        dialogue: "Bronze, leather, scale.",
+        interaction: Shop(wares: [
+            "leather_cap", "iron_helm", "cloth_tunic", "leather_jerkin",
+            "wooden_shield", "wool_cloak", "leather_bracers", "iron_bracers",
+        ]),
+    ),
+    (
+        map: Town,
+        pos: (18, 22),
+        glyph: '@',
+        sprite: Some("npc_aulus"),
+        color: (220, 220, 220),
+        name: "Aulus, a peasant",
+        dialogue: "The wood east of the well grows wilder each season. Wolves, they say.",
+        interaction: Talk,
+    ),
+    (
+        map: Town,
+        pos: (60, 22),
+        glyph: '@',
+        sprite: Some("npc_cornelia"),
+        color: (220, 220, 220),
+        name: "Cornelia, a peasant",
+        dialogue: "Quintus brews the finest ale in three days\' walk. But avoid the western tombs after dark, friend. Old bones remember.",
+        interaction: Talk,
+    ),
+    (
+        // Stands beside the frontier gate on the overworld road to Ostia.
+        // Behavior is special-cased in lib.rs (gate_sentry_dialogue) — the
+        // `interaction` and `dialogue` here are fallbacks only.
+        //
+        // He stands on the road a little short of the port. There is no wall
+        // out here — two attempts at one both read as brickwork standing in a
+        // field — so Ostia's own landward gate is the lock, and he is the
+        // warning you get before you walk up to it.
+        map: Overworld,
+        pos: (137, 49),
+        glyph: 'G',
+        sprite: Some("npc_guard"),
+        color: (200, 210, 210),
+        name: "Gate Sentry",
+        dialogue: "Hold, traveler.",
+        interaction: Talk,
+    ),
+
+    // --- Ostia (port town) ---
+    // Seven buildings and ten people, against Vicus's four. The port is the
+    // only place in the game where the rest of the world turns up, and it
+    // should feel like more town than the one you started in.
+    (
+        // In the temple, upper street, centre.
+        map: OstiaTemple,
+        pos: (40, 25),
+        glyph: 'p',
+        sprite: Some("npc_priest"),
+        color: (240, 240, 200),
+        name: "Father Tiberius",
+        dialogue: "Welcome to the temple of Mithras, traveler. Ostia's harbor brings the whole world to our door - and the sea takes its tithe in turn.",
+        // Restores HP and MP without advancing the calendar, so it's a
+        // mid-expedition top-up rather than a night's sleep. Handled in
+        // lib.rs::receive_temple_blessing.
+        interaction: Temple(donation: 4),
+    ),
+    (
+        // Second person in the temple. A building with one occupant reads as a
+        // shopfront rather than a place.
+        map: OstiaTemple,
+        pos: (36, 23),
+        glyph: '@',
+        sprite: Some("npc_child"),
+        color: (220, 225, 200),
+        name: "Nonius, an acolyte",
+        dialogue: "The boy is polishing a lamp that is already clean. \"Father says the sea is a god nobody has introduced to ours yet. I don't think he means it. He says it every time a ship is late.\"",
+        interaction: Talk,
+    ),
+    (
+        // Port weaponer, upper street west.
+        map: OstiaWeaponer,
+        pos: (40, 25),
+        glyph: '@',
+        sprite: Some("npc_marcus"),
+        color: (220, 110, 70),
+        name: "Rufio the port weaponer",
+        dialogue: "Rufio doesn't look up. \"Village smith sold you that, did he. Fine for wolves.\" He nods at the rack behind him, which is not fine for wolves. \"That came off a ship. Priced like it, too.\"",
+        interaction: Shop(wares: ["short_sword", "bronze_axe", "eagles_talon", "harpe_blade"]),
+    ),
+    (
+        // Port armorer, upper street east.
+        map: OstiaArmorer,
+        pos: (40, 25),
+        glyph: '@',
+        sprite: Some("npc_woman_red"),
+        color: (190, 190, 210),
+        name: "Bassa the port armorer",
+        dialogue: "\"Legion surplus, most of it, and I won't tell you which legion or why it's surplus. It's better than anything inland and it costs what it costs.\"",
+        interaction: Shop(wares: [
+            "iron_helm", "leather_jerkin", "galea_of_the_fleet", "lorica_segmentata",
+            "aspis_shield", "sea_wolf_mantle", "vambraces_of_the_tide",
+        ]),
+    ),
+    (
+        // The magicsmith, main street west — fire and noise, kept well away
+        // from the temple. His recipes are the only things in the game that
+        // beat what Bassa and Rufio sell.
+        map: OstiaMagicsmith,
+        pos: (40, 25),
+        glyph: '@',
+        sprite: Some("npc_sextus"),
+        color: (255, 190, 120),
+        name: "Nikias the magicsmith",
+        dialogue: "\"Everything in this town came off a boat. Everything except what I make.\" He holds a hand out flat and waits. \"Bring me something that came out of the ground or the sea, and I will make it the last one you need.\"",
+        interaction: Forge(recipes: [
+            (
+                name: "Trident of the Deep",
+                required_components: ["Pearl of the Deep", "Meteorite shard"],
+                output_slot: RHand,
+                output_atk: 13,
+                output_def: 0,
+                output_price: 500,
+            ),
+            (
+                name: "Mail of the Drowned",
+                required_components: ["Silver ingot", "Uncut Emerald"],
+                output_slot: Body,
+                output_atk: 0,
+                output_def: 11,
+                output_price: 460,
+            ),
+            (
+                name: "Diadem of the Tide",
+                required_components: ["Alabaster vial", "Cut Ruby"],
+                output_slot: Head,
+                output_atk: 1,
+                output_def: 7,
+                output_price: 320,
+            ),
+            (
+                name: "Aegis of the Harbour",
+                required_components: ["Ivory charm", "Rune of Wards"],
+                output_slot: LHand,
+                output_atk: 0,
+                output_def: 9,
+                output_price: 340,
+            ),
+            (
+                name: "Cloak of the Long Water",
+                required_components: ["Amber bead", "Moonstone"],
+                output_slot: Back,
+                output_atk: 1,
+                output_def: 7,
+                output_price: 360,
+            ),
+            (
+                name: "Bracers of the Nine Ports",
+                required_components: ["Platinum sliver", "Rune of Strength"],
+                output_slot: Wrists,
+                output_atk: 4,
+                output_def: 4,
+                output_price: 300,
+            ),
+        ]),
+    ),
+    (
+        // The inn. Before this the only bed in the game was in Vicus, which
+        // made every night spent at the port a two-day round trip.
+        map: OstiaInn,
+        pos: (40, 25),
+        glyph: '@',
+        sprite: Some("npc_quintus"),
+        color: (0, 190, 200),
+        name: "Vibia of the Anchor",
+        dialogue: "\"Bed's five, and worth it, and no you can't have it for the Vicus price. You're paying for the walls being between you and the harbour at night.\"",
+        interaction: InnKeeper(cost: 5),
+    ),
+    (
+        // Port trader. A reliable source of crafting components and a premium
+        // weapon, plus whatever this season's ship actually brought in — see
+        // State::portmaster_shop.
+        map: OstiaPortmaster,
+        pos: (40, 25),
+        glyph: '$',
+        sprite: Some("npc_man_blue"),
+        color: (150, 170, 210),
+        name: "Galenus the Portmaster",
+        dialogue: "Goods from every shore pass through Ostia. Jewels, ore, runes - and a blade with an edge from the eastern smiths. What does your road need?",
+        interaction: Shop(wares: ["cut_ruby", "moonstone", "rune_of_strength", "pearl_of_the_deep", "eagles_talon"]),
+    ),
+    (
+        // Galenus's clerk, at the other end of the same room.
+        map: OstiaPortmaster,
+        pos: (36, 23),
+        glyph: '@',
+        sprite: Some("npc_aemilia"),
+        color: (200, 190, 160),
+        name: "Sabina, a clerk",
+        dialogue: "Sabina does not stop writing. \"Every crate that comes off that water is in this book. That is the theory of the book.\" She turns a page. \"Some of them go somewhere nobody has ever shown me on a map. I write those down too.\"",
+        interaction: Talk,
+    ),
+    (
+        // The herbalist buys rather than sells: she's the outlet for inland
+        // goods at the port, which is what makes the trade route run both ways.
+        // Without a buyer here, hauling wolf fangs and ore down to Ostia would
+        // be a premium the player could see and never collect.
+        map: OstiaHerbalist,
+        pos: (40, 25),
+        glyph: '@',
+        sprite: Some("npc_woman_red"),
+        color: (180, 120, 90),
+        name: "Helvia the herbalist",
+        dialogue: "Helvia waves you in. Her shelves smell of crushed myrtle and asafetida. \"Mind the green jars, friend. They were not green an hour ago.\"",
+        interaction: Pawnbroker(rate_pct: 60),
+    ),
+    (
+        // The harbour office, on the water side of the main street. Two people
+        // who spend their lives looking at the sea and disagree about it.
+        map: OstiaHarbour,
+        pos: (40, 25),
+        glyph: '@',
+        sprite: Some("npc_man_blue"),
+        color: (170, 180, 190),
+        name: "Priscus, a pilot",
+        dialogue: "\"Forty years I've taken ships in over that bar. You want to know what's out there?\" He points east, at a wall. \"Tarraco. Carthago. Alexandria, if your captain's brave and your cargo's worth it. And south down the coast, where the big river comes out - that's a day's sail and a month's walk, and I know which one I'd rather.\"",
+        interaction: Talk,
+    ),
+    (
+        // A buyer at the port end. Four dungeons drop components faster than
+        // one trader in a Vicus inn can absorb, and walking two days back to
+        // Drusus with a full pack is not a decision, it is an errand.
+        map: OstiaHarbour,
+        pos: (36, 23),
+        glyph: '@',
+        sprite: Some("npc_aemilia"),
+        color: (200, 170, 150),
+        name: "Gaia of the quay",
+        dialogue: "Gaia has a berth she can't use and a warehouse she can. \"Eleven days I waited on a ship that isn't coming, so now I buy what walks in instead. Sixty-five on anything, and I don't ask which hole you got it out of.\"",
+        interaction: Pawnbroker(rate_pct: 65),
+    ),
+    (
+        // Stands beside the dock walkway, not on it — the walkway is the only
+        // route up from the harbor gate and an NPC there would block it.
+        //
+        // Her line seeds Tarraco, a port across the water. If a second city
+        // ever lands, this is the thread it hangs from.
+        map: Ostia,
+        pos: (89, 24),
+        glyph: '@',
+        sprite: Some("npc_drusus"),  // placeholder until Levi draws a dockhand
+        color: (160, 170, 180),
+        name: "Cassia the dockhand",
+        dialogue: "Cassia wipes salt from her forearms. \"The galley from Tarraco's overdue by a week. Captain says pirates near the Balearics again. If you're travelling that road, take a sturdier coat.\"",
+        interaction: Talk,
+    ),
+    (
+        // Stands beside the road just inside the east gate, not on it.
+        //
+        // This is the fix for a circular dependency: Marcellus was the only NPC
+        // in the game who said the word "Ostia", and he only arrives on the
+        // TravellingMerchant event, which cannot fire until the gate is already
+        // open. So the one person who'd tell you Ostia exists was locked behind
+        // Ostia. Titus breaks that loop.
+        //
+        // He's also the seed of the trade economy: a hauler with cargo he can't
+        // move is where a supply chain starts hurting.
+        map: Town,
+        pos: (76, 21),
+        glyph: '@',
+        sprite: Some("npc_drusus"),  // placeholder: a working man with a cart
+        color: (170, 150, 120),
+        name: "Titus the carter",
+        dialogue: "Titus kicks a wheel that isn't broken. \"Four days I've sat at this gate. There's a port two days east - Ostia, on the sea - and a hold full of Gaulish wine waiting on me there. Sentry won't lift the bar till the town sees off its wolves. So I sit.\"",
+        interaction: Talk,
+    ),
+]

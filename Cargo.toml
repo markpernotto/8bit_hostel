@@ -1,0 +1,25 @@
+[package]
+name = "hostel"
+version = "0.1.0"
+edition = "2024"
+
+# Library crate holds all game logic; src/main.rs is a thin shim. Keeps the
+# entry point structure flexible for future targets (a different render lib,
+# headless content-validation harness, etc.).
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "hostel"
+path = "src/main.rs"
+
+[dependencies]
+bracket-lib = "0.8.7"
+hecs = "0.11.0"
+ron = "0.12.1"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+# Sound-effect playback. bracket-lib has no audio API of any kind, so this is
+# the one piece the engine can't provide. Default features are off on purpose:
+# they pull MP3/FLAC/Vorbis decoders we'll never ship. "wav" is all we need.
+rodio = { version = "0.22", default-features = false, features = ["playback", "wav"] }

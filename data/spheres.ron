@@ -1,0 +1,60 @@
+// The twelve ranks of Holy and Shadow.
+//
+// Spells run to twelve levels, and the gods pair Righteous against
+// Sinister, so both ladders run the same length from opposite ends. They are
+// deliberately *slow*: roughly a rank every couple of seasons, so choosing a
+// sphere is an arc across a whole run rather than a purchase.
+//
+// You advance by doing more of what got you in. Devotion accrues from the same
+// acts that moved your standing — donations and honest haulage for Holy, quiet
+// business for Shadow — so the alignment economy stays load-bearing all game
+// instead of going inert the moment you cross the threshold at 25.
+//
+// Grants:
+//   Spell(name)    learn it; must exist in data/spells.ron
+//   Attack(n)      permanent, added on the rank-up
+//   Defense(n)     permanent
+//   MaxHp(n)       permanent
+//   MaxMp(n)       permanent
+//   Sneak(n)       SETS the sneak rank (not cumulative) — shrinks the radius at
+//                  which hostiles notice you. Later ranks overwrite earlier
+//                  ones, which is what makes an ability upgradable mid-run.
+//   Influence(n)   SETS the influence rank — better terms from anyone whose
+//                  books you're already in.
+//   Disguise       the capstone: pass as the other pole.
+(
+    holy: [
+        (rank:  1, title: "Acolyte",     grant: Spell("Sunlance"), note: "The temple teaches you to throw light."),
+        (rank:  2, title: "Steadfast",   grant: Defense(2),        note: "You stop flinching."),
+        (rank:  3, title: "Zealous",     grant: Attack(2),         note: "Conviction has weight behind it."),
+        (rank:  4, title: "Kindled",     grant: Spell("Pyre"),     note: "Light that does not go out when struck."),
+        (rank:  5, title: "Unbowed",     grant: MaxHp(8),          note: "Bravery is mostly refusing to fall over."),
+        (rank:  6, title: "Warded",      grant: Defense(3),        note: "Something turns the blow a hand's width wide."),
+        (rank:  7, title: "Vessel",      grant: MaxMp(10),         note: "There is more room in you than there was."),
+        (rank:  8, title: "Champion",    grant: Attack(3),         note: "The arm is not entirely yours any more."),
+        (rank:  9, title: "Aegis",       grant: Defense(4),        note: "Blows land on something that is not you."),
+        (rank: 10, title: "Exalted",     grant: MaxHp(12),         note: "You have been badly hurt and are still here."),
+        (rank: 11, title: "Miraculous",  grant: Spell("Judgement"),note: "Once, the sky does the work."),
+        (rank: 12, title: "Ambivalent",  grant: Disguise,          note: "At the far end of the open road you learn to be unrecognised. The scholars are still arguing which pole this is."),
+    ],
+    shadow: [
+        (rank:  1, title: "Confidant",   grant: Spell("Withering"),note: "The women teach you the first quiet word."),
+        (rank:  2, title: "Softfoot",    grant: Sneak(1),          note: "Things notice you a little later than they used to."),
+        (rank:  3, title: "Connected",   grant: Influence(1),      note: "Somebody vouches for you without being asked."),
+        (rank:  4, title: "Unmaker",     grant: Spell("Unmaking"), note: "A word with nothing kind in it."),
+        (rank:  5, title: "Nightwise",   grant: MaxMp(8),          note: "You have stopped needing to sleep on it."),
+        (rank:  6, title: "Ghostfoot",   grant: Sneak(2),          note: "Softfoot, deeper. You are most of the way to not being there."),
+        (rank:  7, title: "Spoken For",  grant: Influence(2),      note: "Doors that were shut are merely closed."),
+        (rank:  8, title: "Cutpurse",    grant: Attack(2),         note: "You have learned where things are soft."),
+        (rank:  9, title: "Unseen",      grant: Sneak(3),          note: "You can stand in a room and be furniture."),
+        (rank: 10, title: "Spider",      grant: Influence(3),      note: "Other people's business is your business now."),
+        (rank: 11, title: "Hollow",      grant: Spell("Erasure"),  note: "Once, something simply stops having been there."),
+        (rank: 12, title: "Ambivalent",  grant: Disguise,          note: "At the far end of the hidden road you learn to be recognised as anyone. The scholars are still arguing which pole this is."),
+    ],
+    // Devotion needed for each rank-up, and how fast it accrues.
+    //
+    // Tuned against the pace of the acts that generate it: a temple donation or
+    // a contraband sale is worth 1, and there are only so many of either in a
+    // season. Twelve ranks is deliberately most of a long run.
+    devotion_per_rank: 6,
+)

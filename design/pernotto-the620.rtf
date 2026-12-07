@@ -1,0 +1,112 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang1033{\fonttbl{\f0\fswiss\fcharset0 Arial;}{\f1\fswiss\fprq2\fcharset0 Trebuchet MS;}}
+{\*\generator Msftedit 5.41.15.1503;}\viewkind4\uc1\pard\f0\fs20 tRope Response Jun. 20th, 2003.\par
+\par
+James and Mike:\par
+\par
+What's up, fellas?  Because I don't really have anything else to do, I thought I would reply to the latest e-mails, as a way to kind of get a jump start before I get backlogged again.  This will include James's response, and Mike's new ideas/thoughts/terrain epic.\par
+\par
+\b\f1\fs24 First, the Schwalke Files:\f0\fs20\par
+\b0\par
+After reading James' response to Mike's letters, I am going to wait to see the design doc before making any recommendations.  However, I was thinking of two ideas for town layout: First, as much as you probably don't want it, it may be easiest to have an empty city, save an inn, and one other building.  It wouldn't matter if they were near or far away on the town map, cities often don't start with two buildings next to each other, anyway.  Lots in the cities could then be taken by merchants.  It could be that a really good city only has so much growth potential, so it would have to limit what kinds of merchants it would allow in their cities.  Random cities could have whatever, but it could be strategic play to be choosy as to what kinds of merchants a PC would allow in his home city, or kingdom cities.  I don't know.  Adding a building to an already existing map would be easy.  That would add more to the kingdom growth segment of play.  Another idea was kind of congured up from playing one of the final fantasies, I forget which one.  2, I think.  Anyway, the kingdom occupied a total of 20 tiles, 5 of which were actual town icons, the others, walls and entrances or what not.  Anyway, each town icon looked alike, but no matter which icon you went to, it took you to the same town map.  Could we "grow" cities, so that there would be more parts to the same town?  I don't know, that idea isn't very hashed out yet, run with it.\par
+\par
+James, as far as the Diablo II magic item naming deal, I hacked out a quick little code to perhaps demonstrate what Mike is talking about.  It could be fun.  I don't know.  I attached the source code (Weapons.java), and it is commented, so that you have an idea of what is going on where.  Open the file in JCreator.  Then compile it under "Build".  Then execute the file under "Build" as well.  I can't figure out how to have these things run independently yet.  Besides, you can change the array values to your liking.  Enjoy.\par
+\par
+If this game is going in the direction of a percentage system, that will almost be the easiest thing for me, to tell you the truth.  I really like the idea of the different properties of material components.  Would there be a way to upgrade your chipped diamond to a cut diamond?  That may be too a la Diablo.  I don't know.\par
+\par
+I really like the idea of adventuring NPC's.  That would kind of the be outline, I believe, for a multiplayer expansion pack.  Program wise, it would run on it's own thread, each adventuring party, as well as your kingdom running on a thread.  Naturally, we would have to have some kind of interaction between the threads so that one adventuring party would just go way ahead of everyone else.  I like the idea of getting all the gear for your team of adventurers, but it should be just as impossible to get as it is in Diablo II.  Another addictive principle of the game, perhaps?\par
+\par
+As far as the side projects go, Schwalke and I have been working on getting certain things to work to assist our jobs; i.e.:\par
+\tab 1.  \b A capture the flag game\b0 : for the purpose of movement on a map (probably just an unobstructed map to get people to \tab\tab move about), and "capture" a flag of an opposing teammate.  This can blow up huge, I would like to keep it minimal \tab\tab for the time being.\par
+\tab 2.  \b Brood Generator: \b0 for randomly creating monsters within a map.  We should be able to set the number of \tab\tab\tab monsters/what not's that are in a certain map.  Initially, no combat needs to take place, we can just create the \tab\tab monsters, who will all have their own destructive properties.\par
+\tab 3.  \b Scavenger Hunt\b0 :  for picking up and collecting items.  We are going to need some kind of way for the PC to interact \tab\tab with randomly placed items, or set items, for that matter.  Somehow we will have to set a limit on what who can \tab\tab have.  This can also extend to improving a PC's person for having such an item.\par
+\tab 4.  \b Gambling Game:  \b0 important for the ratings systems throughout the program.  Essential for being able to do things like \tab\tab shuffling a deck, dealing random cards, and, most importantly, losing a game.  Can be applied to actually fighting \tab\tab monsters from the Brood Generator, and items found on the Scavenger Hunt.\par
+James, you with the book, my friend, are left with the random dungeon generator.  As soon as I get a job, and get on my feet, I will happily invest in some more materials along that line, but I figured if you are on track to solve that problem, it might be best if your efforts were focused there for now.  And don't worry about the applet/application thing.  Most everything can be transfered.  Schwalke and I need to get the above problems solved for our own benefit, for making our jobs easier.  But I do see the above in a bit of a sequential order, meaning they all build on another.  \par
+\par
+The unique monsters could be easily done, provided we were at a point where we could change a monster's numbers, tile, etc.  We may have to create a new monster, but I don't know.  Depends on how it lays out.\par
+\par
+\b\f1\fs24 Next, the Stewart Files:\f0\fs20\par
+\par
+\b0 First of all, don't worry about the design doc being completed or anything by the end of June.  Just whenever it's done.  I realize the importance of a goal and a deadline, but also realize that it will be tweaked a million times over as well.  Also, for the record, I will be out from June 26th thru July 4th, gotta go to Chicago to do the family thing for the weekend.  Anyway, I am looking forward to seeing this design doc.\par
+\par
+Just before I left Shreveport, I attended this workshop in Lafayette.  In addition to being subject to 8+ hours a day of the Java programming language and Linux servers, I also got a few more textbooks.  One of particular importance was the Deitel & Deitel Java How to Program 5th Edition, I think it's the latest one.  This is the book I have been using.  It is horrifyingly big, and impossible as a teaching tutor.  Pretty much reference only.  Also, I got a copy of the JDK 2 docs, which it is nice to have all documentation of everything in Java 2.  Now, if I can only figure out what it all means........\par
+\par
+And as for the abstract datat types?  Very briefly, here are the basic choices to represent a collection of values in the Collections API:\par
+a \b list\b0 :  a sequence of values that are ordered: there may be duplicates\par
+a \b set\b0 :  each value appears only once: there are no duplicates\par
+a \b map\b0 :  there is a mapping from keys to values: the keys are unique\par
+\par
+I can't quite figure out all of them in depth, I don't think map does what we need it to.  I don't know.  This could be something I read up on while out of town.  But lists use ArrayList, which will allow you to choose certain positions of a certain list, in no particular order.  You can also have more than one of any object, which is useful.  I don't know.  I need to do more research.\par
+\par
+I am a little confused as to whether or not we are going after a random-dungeon generator or a nonrandom.  Ideally, I think a nonrandom dungeon/map generator would be the way to go, we could make programs to make our own maps, and allow people to make their own maps using our map maker.  The way I have it going now is just this way.  Did you only want a map generated, or would you like a text file of some kind spit out as well?  We can have the tiles placed however we needed them, increase size, flip, whatever.\par
+\par
+As always, let me know if you have any other thoughts, input, corrections, or what-not, and especially with that program.  I created it in JCreator, and just compile it as a simple java file.  It really has no use down the road.\par
+\par
+Finally, irreguardless of it's importance down the road, we do have a lot of information going back and forth, and I know I have kept files of correspondance, as well as other work on my computer, all together in it's own folder, just to keep it all organized.  I was wondering if we may want to sometime consider what steps may need to be taken to get some kind of copyright protection for us, from us, that kind of thing.\par
+\par
+\b\f1\fs24 Finally, the Mark files:\f0\par
+\fs20\par
+\b0 This document is really to give you some kind of heads up on the algorithm for designing a map.  This is written in all pseudocode, which is sometimes easy to understand, but sometimes difficult to code.\par
+\par
+\b One Way to Explain it is:\par
+\b0\par
+Main()\par
+BEGIN\par
+\tab GetMapSize()\par
+\tab InsertTiles()\par
+\tab SaveFile()\par
+END\par
+\par
+GetMapSize()\par
+BEGIN\par
+\tab Find array size //only a one-dimensional array is necessary.  We can arrange the array position so that, say, we ask for two \tab\tab\tab dimensions, like a width and height, but then multiply them together, to come up with the size of our array.  \tab\tab\tab This will make it easier to move our people from one tile to another.i.e.:\par
+\par
+\tab\tab\tab The user inputs a width of 10 and a height of 5\tab\par
+\par
+\tab\tab\tab [00][01][02][03][04][05][06][07][08][09]\par
+\tab\tab\tab [10][11][12][13][14][15][16][17][18][19]\par
+\tab\tab\tab [20][21][22][23][PC][25][26][27][28][29]\par
+\tab\tab\tab [30][31][32][33][34][35][36][37][38][39]\par
+\tab\tab\tab [40][41][42][43][44][45][46][47][48][49]\par
+\par
+\tab\tab\tab Let's just say that our PC is at position 24.  He can be moved right by adding 1 array position, moved left by \tab\tab\tab subtracting one, move up by subtracting 10, and move down by adding 10.\par
+\par
+\tab\tab\tab Now, the disadvantage here is that we can't use a normal array.length to determine when he runs off of the \tab\tab\tab map.  Another reason why the width and height factors may come in.\par
+\par
+\tab\tab\tab There are flowlayouts out there where we can determine how big we want our view client to be.  We can \tab\tab\tab also set actual size of our view client to be whatever size the user puts in, as well.  I am referring to \tab\tab\tab\tab JScrollPane when doing it this way.  Check it out.\par
+\par
+\tab return length\par
+\tab return width\par
+END\par
+\par
+InsertTiles()\par
+BEGIN\par
+\tab Decide what kind of tile to insert first(dungeon, landmap)\par
+\tab Decide on it's properties (passable, inpassable, inpassable/can be passable)\par
+END\par
+\par
+SaveFile()\par
+BEGIN\par
+\tab See, this is where it gets hazy.  Do we just save the array of tile objects?  Doing it this way, our maps would be arrays of \tab whatever objects we created in whatever class.  Each object in the array would then have certain parameters, such as \tab passable, the tile file (what the file will look like), and what-not.  This is my bid for having non-random maps, at least for now.  \tab If we went in and made these maps, we could create a whole shitload of them, so that they player would still feel like it \tab wasn't the same humdrum game time and time again.  Another thing we could do is just have one map for each level, and \tab make the NPC's more interesting.  Of course, we could always have people playing on other maps, that they create.  I need \tab help here.\par
+END\par
+\par
+\par
+\b Here is the algorithm looking at the design another way:\par
+\b0\par
+The idea is to create a one dimensional array holding where each object will at least contain:\par
+\tab 1. The image\par
+\tab 2. Whether it is passable, impassable, impassable/can be passable\par
+\tab 3. An object that can trigger an event\par
+\tab 4. A dummy variable for any other purpose(per request by Dr. Stewart)\par
+\par
+The frame will be simple; at first having GUI's in a panel at the bottom of a small, workable frame.  Above them, will be the workspace.  You designate what tile (array position) you want to work with, and then ideally be able to set the tile (attach it to the array permanently), then view the entire tile map.  You could also possibly work with multiple tiles to all perform the same effects (mountains, sea, what-not).  Getting to the maps can be handled with a toolbar along the top.  Different map terrain would be kept in individual folders, the maps would be contained in their own folders.  We could just have a "File", then maybe an "About" in the future for troubleshooting purposes.  Under "File", you could create a new map (which would prompt a second screen, inquiring width and height of map), open an existing map, save the map, and exit the program.  \par
+The GUI setup is kinda tricky.  I am not real clear as to what I can draw images on, except for labels (JLabel).  The object has a constructor that calls for just an image, then possibly I can assemble a group of labels together in an array.  We would have to blow up the image anyway to be able to work with it (an 8 bit pixel is fucking SMALL), or at least an option to.  Visually, we might want to have something in each array position, say a black sqare as the image, impassable, and zero to the other two parameters.  JScrollPane is a viewer of lightweight components, like JLabel.  We can designate the Scroll Pane to begin anywhere on our image we would like, letting it know just how big our pane should be, and add scroll bars for easy movement around the map.  Then, one by one, add each tile of our map, based on the above parameters.  \par
+Now, nothing says that we can't add more than just these four parameters to our object.  We can have lots of things in our map class, to hold different values.  This has potential to be a part of the game, so we want it eventually to be effect-heavy, but we want to make sure that we are not repeating steps in the process of doing so.\par
+\par
+Then, ideally, we would save the file under some name our program will be able to view (.trm, or something rediculous).  All that would be in that file would be an array, but visually in our program, would display a map we've created.  I believe Java enables us to save file extensions longer than three characters, which gives us more options.\par
+\par
+Honestly, I could never write out algorithms.  I would just have scraps of paper, napkins, beer coasters, whatever, and other things all jumbled in together.  But this is the basic idea of what we should try to initally accomplish with this tile mapping program.  \par
+\par
+Alright, enough already.  My new home phone number is 949.361.8168.  More bong hits.  More surf.  More Morrissey.\par
+\par
+}
+ 

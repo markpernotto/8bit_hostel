@@ -1,0 +1,451 @@
+// Data-defined maps, keyed by MapId.
+//
+// Adding a city is an entry here plus one MapId variant — no Rust map code.
+// That's the point: geometry is content, and content belongs in data next to
+// the NPCs and monsters that stand on it.
+//
+// Ops execute in order and paint over each other, so a door is punched through
+// a wall drawn earlier. Vocabulary (see `map::MapOp`):
+//   Fill        paint everything; usually first
+//   Rect        filled rectangle          RectOutline  hollow rectangle
+//   HLine/VLine straight runs             Set          one tile
+//   Scatter     loose hand-placed detail  Path         L-shaped corridor
+//
+// Coordinates are absolute. The screen is 80x50; maps larger than that scroll.
+//
+// A map is only half a place — its people live in data/npcs.ron and its
+// monsters are spawned in lib.rs. Placements there are checked against this
+// geometry by the tests in map.rs, so a mistyped coordinate fails the build
+// rather than stranding an NPC inside a wall.
+{
+    // Ostia — the port. Bigger than Vicus on purpose: it is the only place in
+    // the game where the rest of the world arrives, so it should feel like more
+    // town than the one you came from. 110x66, so unlike Vicus it scrolls.
+    //
+    // The geography took two goes to get right. You arrive **by land**, from
+    // the west, through the town's landward gate — that is where the road from
+    // Vicus comes in. The **sea is east**, past the town, and the quay and its
+    // jetties run along that edge. The first layout had the player walking in
+    // across the water from the south, which meant arriving at a seaport by
+    // crossing the sea to reach it.
+    //
+    // The wall is Ostia's own and it only goes round the landward side; the
+    // water closes the east. This is also the lock on the first season's task —
+    // see the Ostia branch in State::try_move.
+    Ostia: (
+        label: "Ostia (port)",
+        width: 110, height: 66,
+        ops: [
+            Fill(tile: Grass),
+            RectOutline(x1: 0, y1: 0, x2: 109, y2: 65, tile: Wall),
+
+            // The sea, filling the eastern edge.
+            Rect(x1: 92, y1: 1, x2: 108, y2: 64, tile: Water),
+
+            // The town wall: west, north and south. No east wall — that is the
+            // harbour, and you do not wall off your own docks.
+            VLine(x: 6, y1: 6, y2: 60, tile: Wall),
+            HLine(y: 6, x1: 6, x2: 91, tile: Wall),
+            HLine(y: 60, x1: 6, x2: 91, tile: Wall),
+
+            // Streets. The main street runs from the landward gate straight
+            // through the town and out onto the longest jetty.
+            HLine(y: 33, x1: 1, x2: 90, tile: Street),
+            VLine(x: 10, y1: 16, y2: 48, tile: Street),
+            HLine(y: 16, x1: 10, x2: 88, tile: Street),
+            HLine(y: 48, x1: 10, x2: 88, tile: Street),
+            // The quay, along the waterfront.
+            VLine(x: 90, y1: 16, y2: 50, tile: Street),
+            // Jetties, out over the water.
+            HLine(y: 26, x1: 90, x2: 99, tile: Street),
+            HLine(y: 33, x1: 90, x2: 102, tile: Street),
+            HLine(y: 40, x1: 90, x2: 98, tile: Street),
+
+            // --- North of the upper street ---
+            RectOutline(x1: 14, y1: 8, x2: 32, y2: 15, tile: Wall),
+            Rect(x1: 15, y1: 9, x2: 31, y2: 14, tile: Floor),
+            Set(x: 23, y: 15, tile: Door),
+
+            RectOutline(x1: 40, y1: 8, x2: 60, y2: 15, tile: Wall),
+            Rect(x1: 41, y1: 9, x2: 59, y2: 14, tile: Floor),
+            Set(x: 50, y: 15, tile: Door),
+
+            RectOutline(x1: 68, y1: 8, x2: 86, y2: 15, tile: Wall),
+            Rect(x1: 69, y1: 9, x2: 85, y2: 14, tile: Floor),
+            Set(x: 77, y: 15, tile: Door),
+
+            // --- Between the upper and main streets ---
+            RectOutline(x1: 14, y1: 20, x2: 32, y2: 32, tile: Wall),
+            Rect(x1: 15, y1: 21, x2: 31, y2: 31, tile: Floor),
+            Set(x: 23, y: 32, tile: Door),
+
+            RectOutline(x1: 40, y1: 20, x2: 58, y2: 32, tile: Wall),
+            Rect(x1: 41, y1: 21, x2: 57, y2: 31, tile: Floor),
+            Set(x: 49, y: 32, tile: Door),
+
+            RectOutline(x1: 66, y1: 20, x2: 86, y2: 32, tile: Wall),
+            Rect(x1: 67, y1: 21, x2: 85, y2: 31, tile: Floor),
+            Set(x: 76, y: 32, tile: Door),
+
+            // --- South of the main street ---
+            RectOutline(x1: 14, y1: 34, x2: 32, y2: 46, tile: Wall),
+            Rect(x1: 15, y1: 35, x2: 31, y2: 45, tile: Floor),
+            Set(x: 23, y: 34, tile: Door),
+
+            // The harbour office, on the water side. Its door faces the street
+            // and its back faces the quay, which is how a customs house works.
+            RectOutline(x1: 66, y1: 34, x2: 86, y2: 46, tile: Wall),
+            Rect(x1: 67, y1: 35, x2: 85, y2: 45, tile: Floor),
+            Set(x: 76, y: 34, tile: Door),
+
+            // The cloaca grating, at the end of a spur off the lower street. A
+            // side path on purpose: the player shouldn't drop into the sewer
+            // every time they cross town.
+            VLine(x: 40, y1: 48, y2: 52, tile: Street),
+            HLine(y: 52, x1: 40, x2: 45, tile: Street),
+            Set(x: 46, y: 52, tile: StairsDown),
+
+            // The landward gate, and the road out to Vicus. Set last so the
+            // main street doesn't pave over them.
+            Set(x: 6, y: 33, tile: Door),
+            Set(x: 0, y: 33, tile: Door),
+        ],
+        exits: [
+            (at: (0, 33), to: Overworld, pos: (139, 50)),
+            (at: (46, 52), to: OstiaSewer, pos: (5, 5)),
+            (at: (23, 15), to: OstiaWeaponer, pos: (40, 31)),
+            (at: (50, 15), to: OstiaTemple, pos: (40, 31)),
+            (at: (77, 15), to: OstiaArmorer, pos: (40, 31)),
+            (at: (23, 32), to: OstiaMagicsmith, pos: (40, 31)),
+            (at: (49, 32), to: OstiaInn, pos: (40, 31)),
+            (at: (76, 32), to: OstiaPortmaster, pos: (40, 31)),
+            (at: (23, 34), to: OstiaHerbalist, pos: (40, 19)),
+            (at: (76, 34), to: OstiaHarbour, pos: (40, 19)),
+        ],
+    ),
+
+    OstiaSewer: (
+        label: "The Cloaca",
+        width: 80, height: 50,
+        ops: [
+            Fill(tile: Wall),
+
+            // Entrance chamber (NW), cramped, with the stairs back up.
+            Rect(x1: 3, y1: 3, x2: 12, y2: 10, tile: Floor),
+            Set(x: 5, y: 5, tile: StairsUp),
+
+            // Main drain: two tiles wide so there's room to fight rather than
+            // getting pinned in a one-tile hallway.
+            Rect(x1: 12, y1: 7, x2: 70, y2: 8, tile: Floor),
+
+            // Branch south into the side cistern — the smugglers' hideout.
+            Rect(x1: 28, y1: 8, x2: 30, y2: 22, tile: Floor),
+            Rect(x1: 22, y1: 22, x2: 40, y2: 32, tile: Floor),
+
+            // Boss chamber (east), wide, for the harbour brute.
+            Rect(x1: 60, y1: 4, x2: 75, y2: 18, tile: Floor),
+
+            // Standing water pinches the drain so the player commits to a side.
+            VLine(x: 45, y1: 4, y2: 6, tile: Water),
+            VLine(x: 45, y1: 9, y2: 11, tile: Water),
+        ],
+        exits: [
+            (at: (5, 5), to: Ostia, pos: (34, 30)),
+        ],
+    ),
+
+    // The Wolf Den — the local pack, under the rocks east of Vicus. 180x112,
+    // five times its old footprint and scrolling: a mouth, three ranks of
+    // chambers threaded with tunnels, two dead-end dens off the tunnels, and
+    // the lair at the far east end.
+    //
+    // Generated and flood-filled before it ships — see
+    // `every_dungeon_is_wholly_connected`.
+    WolfDen: (
+        label: "Wolf Den",
+        width: 180, height: 112,
+        ops: [
+            Fill(tile: Wall),
+            Rect(x1: 6, y1: 48, x2: 20, y2: 62, tile: Floor),
+            Rect(x1: 30, y1: 44, x2: 46, y2: 58, tile: Floor),
+            Rect(x1: 30, y1: 68, x2: 46, y2: 84, tile: Floor),
+            Rect(x1: 56, y1: 30, x2: 72, y2: 46, tile: Floor),
+            Rect(x1: 58, y1: 60, x2: 76, y2: 78, tile: Floor),
+            Rect(x1: 56, y1: 88, x2: 74, y2: 104, tile: Floor),
+            Rect(x1: 86, y1: 20, x2: 104, y2: 38, tile: Floor),
+            Rect(x1: 88, y1: 50, x2: 108, y2: 70, tile: Floor),
+            Rect(x1: 86, y1: 86, x2: 104, y2: 102, tile: Floor),
+            Rect(x1: 118, y1: 32, x2: 136, y2: 50, tile: Floor),
+            Rect(x1: 118, y1: 64, x2: 138, y2: 84, tile: Floor),
+            Rect(x1: 116, y1: 94, x2: 134, y2: 108, tile: Floor),
+            Rect(x1: 146, y1: 44, x2: 176, y2: 80, tile: Floor),
+            HLine(y: 54, x1: 20, x2: 30, tile: Floor),
+            HLine(y: 54, x1: 46, x2: 58, tile: Floor),
+            VLine(x: 38, y1: 58, y2: 68, tile: Floor),
+            HLine(y: 76, x1: 46, x2: 58, tile: Floor),
+            VLine(x: 64, y1: 46, y2: 60, tile: Floor),
+            HLine(y: 38, x1: 64, x2: 86, tile: Floor),
+            VLine(x: 66, y1: 78, y2: 88, tile: Floor),
+            HLine(y: 96, x1: 74, x2: 86, tile: Floor),
+            VLine(x: 95, y1: 38, y2: 50, tile: Floor),
+            HLine(y: 60, x1: 70, x2: 88, tile: Floor),
+            VLine(x: 96, y1: 70, y2: 86, tile: Floor),
+            HLine(y: 94, x1: 104, x2: 116, tile: Floor),
+            HLine(y: 40, x1: 104, x2: 118, tile: Floor),
+            VLine(x: 127, y1: 50, y2: 64, tile: Floor),
+            VLine(x: 127, y1: 84, y2: 94, tile: Floor),
+            HLine(y: 70, x1: 138, x2: 146, tile: Floor),
+            HLine(y: 60, x1: 108, x2: 146, tile: Floor),
+            VLine(x: 146, y1: 60, y2: 70, tile: Floor),
+            VLine(x: 158, y1: 32, y2: 44, tile: Floor),
+            VLine(x: 34, y1: 34, y2: 44, tile: Floor),
+            VLine(x: 158, y1: 80, y2: 90, tile: Floor),
+            Rect(x1: 150, y1: 20, x2: 166, y2: 32, tile: Floor),
+            Rect(x1: 26, y1: 20, x2: 42, y2: 34, tile: Floor),
+            Rect(x1: 150, y1: 90, x2: 168, y2: 104, tile: Floor),
+            Set(x: 13, y: 55, tile: StairsUp),
+        ],
+        exits: [
+            (at: (13, 55), to: Town, pos: (74, 22)),
+        ],
+    ),
+
+    // The Crypts of Vicus. 180x112, five times the old footprint: six chambers
+    // along the top, three more ranks below, two sealed cells off the tunnels,
+    // and Vespera at the bottom of the last one.
+    //
+    // Generated and flood-filled before it ships — see
+    // `every_dungeon_is_wholly_connected`.
+    Crypts: (
+        label: "Crypts of Vicus",
+        width: 180, height: 112,
+        ops: [
+            Fill(tile: Wall),
+            Rect(x1: 6, y1: 6, x2: 18, y2: 18, tile: Floor),
+            Rect(x1: 28, y1: 4, x2: 44, y2: 18, tile: Floor),
+            Rect(x1: 54, y1: 8, x2: 70, y2: 24, tile: Floor),
+            Rect(x1: 80, y1: 4, x2: 96, y2: 20, tile: Floor),
+            Rect(x1: 106, y1: 8, x2: 122, y2: 26, tile: Floor),
+            Rect(x1: 132, y1: 4, x2: 150, y2: 20, tile: Floor),
+            Rect(x1: 158, y1: 10, x2: 174, y2: 28, tile: Floor),
+            Rect(x1: 20, y1: 30, x2: 36, y2: 46, tile: Floor),
+            Rect(x1: 48, y1: 34, x2: 64, y2: 50, tile: Floor),
+            Rect(x1: 76, y1: 30, x2: 94, y2: 48, tile: Floor),
+            Rect(x1: 104, y1: 38, x2: 120, y2: 56, tile: Floor),
+            Rect(x1: 132, y1: 32, x2: 150, y2: 50, tile: Floor),
+            Rect(x1: 14, y1: 58, x2: 32, y2: 76, tile: Floor),
+            Rect(x1: 44, y1: 62, x2: 62, y2: 80, tile: Floor),
+            Rect(x1: 74, y1: 60, x2: 92, y2: 78, tile: Floor),
+            Rect(x1: 104, y1: 68, x2: 122, y2: 86, tile: Floor),
+            Rect(x1: 140, y1: 60, x2: 158, y2: 78, tile: Floor),
+            Rect(x1: 20, y1: 88, x2: 40, y2: 108, tile: Floor),
+            Rect(x1: 56, y1: 92, x2: 76, y2: 108, tile: Floor),
+            Rect(x1: 92, y1: 96, x2: 112, y2: 108, tile: Floor),
+            Rect(x1: 128, y1: 88, x2: 174, y2: 108, tile: Floor),
+            HLine(y: 11, x1: 18, x2: 28, tile: Floor),
+            HLine(y: 14, x1: 44, x2: 54, tile: Floor),
+            HLine(y: 12, x1: 70, x2: 80, tile: Floor),
+            HLine(y: 14, x1: 96, x2: 106, tile: Floor),
+            HLine(y: 12, x1: 122, x2: 132, tile: Floor),
+            HLine(y: 18, x1: 150, x2: 158, tile: Floor),
+            VLine(x: 12, y1: 18, y2: 30, tile: Floor),
+            VLine(x: 56, y1: 24, y2: 34, tile: Floor),
+            VLine(x: 88, y1: 20, y2: 30, tile: Floor),
+            VLine(x: 112, y1: 26, y2: 38, tile: Floor),
+            VLine(x: 141, y1: 20, y2: 32, tile: Floor),
+            VLine(x: 166, y1: 28, y2: 40, tile: Floor),
+            HLine(y: 40, x1: 150, x2: 166, tile: Floor),
+            HLine(y: 38, x1: 36, x2: 48, tile: Floor),
+            HLine(y: 40, x1: 64, x2: 76, tile: Floor),
+            HLine(y: 44, x1: 94, x2: 104, tile: Floor),
+            HLine(y: 46, x1: 120, x2: 132, tile: Floor),
+            VLine(x: 24, y1: 46, y2: 58, tile: Floor),
+            VLine(x: 54, y1: 50, y2: 62, tile: Floor),
+            VLine(x: 84, y1: 48, y2: 60, tile: Floor),
+            VLine(x: 112, y1: 56, y2: 68, tile: Floor),
+            VLine(x: 146, y1: 50, y2: 60, tile: Floor),
+            HLine(y: 68, x1: 32, x2: 44, tile: Floor),
+            HLine(y: 70, x1: 62, x2: 74, tile: Floor),
+            HLine(y: 74, x1: 92, x2: 104, tile: Floor),
+            HLine(y: 70, x1: 122, x2: 140, tile: Floor),
+            VLine(x: 30, y1: 76, y2: 88, tile: Floor),
+            VLine(x: 52, y1: 80, y2: 92, tile: Floor),
+            VLine(x: 100, y1: 78, y2: 96, tile: Floor),
+            VLine(x: 150, y1: 78, y2: 88, tile: Floor),
+            HLine(y: 96, x1: 40, x2: 56, tile: Floor),
+            HLine(y: 100, x1: 76, x2: 92, tile: Floor),
+            HLine(y: 100, x1: 112, x2: 128, tile: Floor),
+            VLine(x: 44, y1: 80, y2: 84, tile: Floor),
+            VLine(x: 166, y1: 40, y2: 44, tile: Floor),
+            Rect(x1: 38, y1: 84, x2: 52, y2: 94, tile: Floor),
+            Rect(x1: 160, y1: 44, x2: 174, y2: 56, tile: Floor),
+            Set(x: 12, y: 12, tile: StairsUp),
+        ],
+        exits: [
+            (at: (12, 12), to: Town, pos: (5, 19)),
+        ],
+    ),
+
+    // The Tumulus — a barrow in the southern fields, and the first dungeon you
+    // reach from the world rather than from inside Vicus. Nobody sends you here.
+    //
+    // 180x110: five times the old footprint, and the first dungeon that
+    // scrolls. Twenty chambers on three descending ranks, threaded with
+    // single-tile tunnels rather than corridors, plus two loops that leave a
+    // rank and rejoin it further along and two cells that only open off a
+    // tunnel. There is more than one way down, which is the point — a dungeon
+    // you can only walk in a line through is a corridor with rooms attached.
+    //
+    // Layout is generated and flood-filled before it ships (see
+    // `the_tumulus_is_big_and_wholly_connected`): every floor tile is reachable
+    // from the stairs, which is not something you can eyeball at this size.
+    //
+    // Two bosses. The **barrow wight** holds the hall at the east end of the
+    // top rank — reachable early, and not survivable early. The **barrow lord**
+    // is at the bottom of the map behind the deepest run of tunnels.
+    Tumulus: (
+        label: "The Tumulus",
+        width: 180, height: 112,
+        ops: [
+            Fill(tile: Wall),
+            Rect(x1: 6, y1: 6, x2: 20, y2: 18, tile: Floor),
+            Rect(x1: 34, y1: 4, x2: 50, y2: 16, tile: Floor),
+            Rect(x1: 64, y1: 6, x2: 78, y2: 18, tile: Floor),
+            Rect(x1: 92, y1: 4, x2: 106, y2: 16, tile: Floor),
+            Rect(x1: 118, y1: 8, x2: 132, y2: 20, tile: Floor),
+            Rect(x1: 146, y1: 4, x2: 172, y2: 22, tile: Floor),
+            Rect(x1: 24, y1: 28, x2: 38, y2: 42, tile: Floor),
+            Rect(x1: 52, y1: 30, x2: 66, y2: 44, tile: Floor),
+            Rect(x1: 80, y1: 28, x2: 96, y2: 42, tile: Floor),
+            Rect(x1: 110, y1: 32, x2: 126, y2: 46, tile: Floor),
+            Rect(x1: 140, y1: 30, x2: 156, y2: 44, tile: Floor),
+            Rect(x1: 10, y1: 54, x2: 26, y2: 70, tile: Floor),
+            Rect(x1: 42, y1: 56, x2: 58, y2: 72, tile: Floor),
+            Rect(x1: 74, y1: 54, x2: 90, y2: 70, tile: Floor),
+            Rect(x1: 104, y1: 58, x2: 120, y2: 74, tile: Floor),
+            Rect(x1: 140, y1: 54, x2: 160, y2: 70, tile: Floor),
+            Rect(x1: 18, y1: 84, x2: 40, y2: 102, tile: Floor),
+            Rect(x1: 56, y1: 84, x2: 76, y2: 100, tile: Floor),
+            Rect(x1: 94, y1: 86, x2: 114, y2: 104, tile: Floor),
+            Rect(x1: 132, y1: 82, x2: 172, y2: 106, tile: Floor),
+            HLine(y: 11, x1: 20, x2: 34, tile: Floor),
+            HLine(y: 11, x1: 50, x2: 64, tile: Floor),
+            HLine(y: 11, x1: 106, x2: 118, tile: Floor),
+            HLine(y: 13, x1: 78, x2: 92, tile: Floor),
+            HLine(y: 14, x1: 132, x2: 146, tile: Floor),
+            VLine(x: 13, y1: 11, y2: 35, tile: Floor),
+            VLine(x: 44, y1: 11, y2: 36, tile: Floor),
+            VLine(x: 70, y1: 13, y2: 35, tile: Floor),
+            VLine(x: 99, y1: 11, y2: 39, tile: Floor),
+            VLine(x: 125, y1: 14, y2: 38, tile: Floor),
+            VLine(x: 160, y1: 14, y2: 36, tile: Floor),
+            HLine(y: 35, x1: 38, x2: 52, tile: Floor),
+            HLine(y: 36, x1: 66, x2: 80, tile: Floor),
+            HLine(y: 39, x1: 96, x2: 110, tile: Floor),
+            HLine(y: 38, x1: 126, x2: 140, tile: Floor),
+            VLine(x: 17, y1: 35, y2: 60, tile: Floor),
+            VLine(x: 50, y1: 36, y2: 62, tile: Floor),
+            VLine(x: 84, y1: 36, y2: 60, tile: Floor),
+            VLine(x: 114, y1: 39, y2: 64, tile: Floor),
+            VLine(x: 150, y1: 38, y2: 60, tile: Floor),
+            HLine(y: 62, x1: 26, x2: 42, tile: Floor),
+            HLine(y: 60, x1: 58, x2: 74, tile: Floor),
+            HLine(y: 64, x1: 90, x2: 104, tile: Floor),
+            HLine(y: 60, x1: 120, x2: 140, tile: Floor),
+            VLine(x: 24, y1: 62, y2: 90, tile: Floor),
+            VLine(x: 62, y1: 62, y2: 90, tile: Floor),
+            VLine(x: 104, y1: 64, y2: 92, tile: Floor),
+            VLine(x: 150, y1: 64, y2: 90, tile: Floor),
+            HLine(y: 90, x1: 40, x2: 56, tile: Floor),
+            HLine(y: 92, x1: 76, x2: 94, tile: Floor),
+            HLine(y: 90, x1: 114, x2: 132, tile: Floor),
+            VLine(x: 30, y1: 42, y2: 62, tile: Floor),
+            HLine(y: 62, x1: 30, x2: 42, tile: Floor),
+            VLine(x: 90, y1: 42, y2: 64, tile: Floor),
+            HLine(y: 64, x1: 84, x2: 90, tile: Floor),
+            Rect(x1: 154, y1: 46, x2: 168, y2: 52, tile: Floor),
+            HLine(y: 49, x1: 150, x2: 154, tile: Floor),
+            Rect(x1: 6, y1: 30, x2: 16, y2: 40, tile: Floor),
+            HLine(y: 35, x1: 16, x2: 24, tile: Floor),
+            Set(x: 13, y: 12, tile: StairsUp),
+        ],
+        exits: [
+            (at: (13, 12), to: Overworld, pos: (61, 105)),
+        ],
+    ),
+
+    // The Undercliff — a fissure at the foot of the rock below Augusta.
+    //
+    // Nothing marks it, nothing mentions it, and nothing in it is scaled to the
+    // player. It is the one place in the game you can walk into unprepared and
+    // simply be killed, and it is placed where a curious player will find it
+    // early: two screens south, at the base of the cliff they came to look at.
+    // The warning is the fissure's own dialogue and the first room's contents,
+    // and both are meant to be read as "leave".
+    //
+    // 140x90, ten chambers, two loops and a sealed cell. The undercroft holds
+    // the hall at the top right.
+    Undercliff: (
+        label: "The Undercliff",
+        width: 140, height: 90,
+        ops: [
+            Fill(tile: Wall),
+            Rect(x1: 4, y1: 40, x2: 14, y2: 50, tile: Floor),
+            Rect(x1: 26, y1: 34, x2: 40, y2: 50, tile: Floor),
+            Rect(x1: 52, y1: 20, x2: 68, y2: 38, tile: Floor),
+            Rect(x1: 52, y1: 52, x2: 70, y2: 70, tile: Floor),
+            Rect(x1: 80, y1: 14, x2: 94, y2: 30, tile: Floor),
+            Rect(x1: 82, y1: 42, x2: 98, y2: 58, tile: Floor),
+            Rect(x1: 78, y1: 68, x2: 94, y2: 84, tile: Floor),
+            Rect(x1: 106, y1: 26, x2: 120, y2: 40, tile: Floor),
+            Rect(x1: 104, y1: 60, x2: 118, y2: 76, tile: Floor),
+            Rect(x1: 100, y1: 2, x2: 136, y2: 22, tile: Floor),
+            HLine(y: 45, x1: 14, x2: 26, tile: Floor),
+            HLine(y: 42, x1: 40, x2: 52, tile: Floor),
+            HLine(y: 29, x1: 68, x2: 80, tile: Floor),
+            HLine(y: 50, x1: 68, x2: 82, tile: Floor),
+            VLine(x: 60, y1: 38, y2: 52, tile: Floor),
+            HLine(y: 60, x1: 70, x2: 78, tile: Floor),
+            VLine(x: 87, y1: 30, y2: 42, tile: Floor),
+            VLine(x: 88, y1: 58, y2: 68, tile: Floor),
+            HLine(y: 33, x1: 94, x2: 106, tile: Floor),
+            HLine(y: 68, x1: 94, x2: 104, tile: Floor),
+            VLine(x: 113, y1: 40, y2: 60, tile: Floor),
+            HLine(y: 12, x1: 113, x2: 120, tile: Floor),
+            VLine(x: 113, y1: 12, y2: 26, tile: Floor),
+            HLine(y: 12, x1: 100, x2: 113, tile: Floor),
+            VLine(x: 36, y1: 50, y2: 62, tile: Floor),
+            HLine(y: 62, x1: 36, x2: 52, tile: Floor),
+            VLine(x: 70, y1: 70, y2: 80, tile: Floor),
+            HLine(y: 80, x1: 70, x2: 78, tile: Floor),
+            VLine(x: 36, y1: 62, y2: 72, tile: Floor),
+            Rect(x1: 20, y1: 66, x2: 32, y2: 78, tile: Floor),
+            HLine(y: 72, x1: 20, x2: 36, tile: Floor),
+            VLine(x: 26, y1: 72, y2: 78, tile: Floor),
+            Set(x: 9, y: 45, tile: StairsUp),
+        ],
+        exits: [
+            (at: (9, 45), to: Overworld, pos: (52, 146)),
+        ],
+    ),
+
+    // Raised in Vicus once trade with Ostia is running well enough to justify
+    // it. See State::raise_horreum — the building doesn't exist on the Vicus
+    // map until the player has earned it.
+    Horreum: (
+        label: "The Horreum (granary)",
+        width: 80, height: 50,
+        ops: [
+            Fill(tile: Wall),
+            Rect(x1: 30, y1: 18, x2: 50, y2: 32, tile: Floor),
+            Set(x: 40, y: 18, tile: Door),
+            // Stacked amphorae down both walls. Impassable, so the room reads
+            // as a working warehouse rather than an empty hall.
+            VLine(x: 32, y1: 20, y2: 30, tile: Well),
+            VLine(x: 48, y1: 20, y2: 30, tile: Well),
+        ],
+        exits: [
+            (at: (40, 18), to: Town, pos: (62, 27)),
+        ],
+    ),
+}

@@ -1,0 +1,45 @@
+// Rumgagger's tales. Each tale points at a specific tile in the town map.
+// When the player buys a drink, one is rolled; the tale's pitch is shown,
+// and the player must walk to `cache_pos` to discover whether it was true (reward),
+// false (nothing), or an ambush (currently rolled separately as 20% chance).
+//
+// Schema:
+//   pitch: what Rumgagger tells the player when they buy the drink
+//   cache_pos: (x, y) tile in town that triggers the resolution
+//   truth: prefix shown if the tale turned out real (reward materializes after)
+//   lie: shown if the tale was bullshit
+//
+// Adding a new tale = adding an entry. Make sure cache_pos is a walkable
+// tile in data/maps... well, in `map.rs` for now.
+[
+    (
+        pitch: "Look near the well, friend. The southern side, where the dust gathers thick.",
+        cache_pos: (40, 23),
+        truth: "By the well, in a fold of sun-baked dust, you find what he promised.",
+        lie: "Beneath the well's southern stones: nothing. Drunken eyes, drunken tongues.",
+    ),
+    (
+        pitch: "There's a hollow tree by the eastern wall. The hollow itself is the secret.",
+        cache_pos: (77, 6),
+        truth: "Inside the hollow, exactly where his crooked finger pointed, a treasure.",
+        lie: "The hollow holds nothing but spider-leavings and a curious silence.",
+    ),
+    (
+        pitch: "Marcus's old master buried his cast-offs south of his shop. Bad metal, but rare.",
+        cache_pos: (16, 41),
+        truth: "Behind the weaponer, half-sunk in the dirt, a hammered scrap.",
+        lie: "South of the shop, you turn earth a long while. Marcus has no ghosts.",
+    ),
+    (
+        pitch: "Lightning split the great southern tree last week. Where it splintered, look.",
+        cache_pos: (40, 44),
+        truth: "Among the roots of the southern tree, a fragment glints up at you.",
+        lie: "The tree stands tall, unsplit, unstruck. The drunk reads stories in his cup.",
+    ),
+    (
+        pitch: "The furthest tree from the western gate. Beneath the eastern root, something sleeps.",
+        cache_pos: (5, 45),
+        truth: "Beneath the western tree's eastern root, an old soldier's stash rewards your trouble.",
+        lie: "You dig and dig under the western tree. Just dirt and one alarmed beetle.",
+    ),
+]

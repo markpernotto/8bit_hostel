@@ -1,0 +1,168 @@
+// Canonical item definitions. Each item defined once, referenced by key everywhere else.
+// Loot pools (data/monsters.ron), shop wares (data/npcs.ron), and Rumgagger rewards (code)
+// look up items here by key.
+//
+// Schema: HashMap<String, Item>
+// Item fields (rarity / prefix / suffix have serde defaults — omit unless setting them):
+//   name: display name shown to the player
+//   slot: Some(<EquipSlot>) for equipment, None for components / story items
+//   price: base shop / sell value
+//   attack, defense: stat bonuses if equipped
+{
+    // Wild-animal components (drop from wolves)
+    "wolf_fang": (name: "Wolf fang", slot: None, price: 5, attack: 0, defense: 0, origin: Local),
+    "brimstone": (name: "Brimstone", slot: None, price: 8, attack: 0, defense: 0, origin: Local),
+
+    // Jewels (drop from dire wolf, bosses, Marcellus)
+    "chipped_sapphire": (name: "Chipped Sapphire", slot: None, price: 12, attack: 0, defense: 0, origin: Local),
+    "cut_ruby": (name: "Cut Ruby", slot: None, price: 25, attack: 0, defense: 0, origin: Local),
+    "uncut_emerald": (name: "Uncut Emerald", slot: None, price: 20, attack: 0, defense: 0, origin: Local),
+
+    // Ores
+    "moonstone": (name: "Moonstone", slot: None, price: 18, attack: 0, defense: 0, origin: Local),
+    "meteorite_shard": (name: "Meteorite shard", slot: None, price: 30, attack: 0, defense: 0, origin: Local),
+    "platinum_sliver": (name: "Platinum sliver", slot: None, price: 22, attack: 0, defense: 0, origin: Local),
+
+    // Runes
+    "rune_of_strength": (name: "Rune of Strength", slot: None, price: 35, attack: 0, defense: 0, origin: Local),
+    "rune_of_wards": (name: "Rune of Wards", slot: None, price: 35, attack: 0, defense: 0, origin: Local),
+
+    // Marcellus exclusive
+    "pearl_of_the_deep": (name: "Pearl of the Deep", slot: None, price: 80, attack: 0, defense: 0, origin: Imported),
+
+    // Weapons (R Hand)
+    "wooden_club": (name: "Wooden club", slot: Some(RHand), price: 5, attack: 1, defense: 0),
+    "iron_dagger": (name: "Iron dagger", slot: Some(RHand), price: 12, attack: 2, defense: 0),
+    "short_sword": (name: "Short sword", slot: Some(RHand), price: 25, attack: 4, defense: 0),
+    "bronze_axe": (name: "Bronze axe", slot: Some(RHand), price: 35, attack: 5, defense: 0),
+    "eagles_talon": (name: "Eagle's Talon", slot: Some(RHand), price: 250, attack: 8, defense: 0, origin: Imported),
+
+    // Head
+    "leather_cap": (name: "Leather cap", slot: Some(Head), price: 8, attack: 0, defense: 1),
+    "iron_helm": (name: "Iron helm", slot: Some(Head), price: 20, attack: 0, defense: 3),
+
+    // Body
+    "cloth_tunic": (name: "Cloth tunic", slot: Some(Body), price: 5, attack: 0, defense: 1),
+    "leather_jerkin": (name: "Leather jerkin", slot: Some(Body), price: 15, attack: 0, defense: 3),
+
+    // L Hand (shields)
+    "wooden_shield": (name: "Wooden shield", slot: Some(LHand), price: 10, attack: 0, defense: 2),
+
+    // Back (cloaks)
+    "wool_cloak": (name: "Wool cloak", slot: Some(Back), price: 8, attack: 0, defense: 1),
+    "dragonscale_cloak": (name: "Dragonscale Cloak", slot: Some(Back), price: 200, attack: 0, defense: 4, origin: Imported),
+
+    // Wrists
+    "leather_bracers": (name: "Leather bracers", slot: Some(Wrists), price: 6, attack: 0, defense: 1),
+    "iron_bracers": (name: "Iron bracers", slot: Some(Wrists), price: 18, attack: 0, defense: 2),
+
+    // Story items (drop from specific bosses, named for narrative recognition)
+    "cornelias_signet_ring": (name: "Cornelia's signet ring", slot: None, price: 0, attack: 0, defense: 0),
+    "cornelias_grimoire": (name: "Cornelia's grimoire", slot: None, price: 200, attack: 0, defense: 0),
+
+    // --- Imported cargo (arrives at Ostia by ship; see data/cargo.ron) ---
+    // Each port contributes goods that hint at its culture, which is the slow
+    // way Mike's cultural variety (6-09.rtf) enters the game — you meet a place
+    // through its exports before you ever walk there.
+
+    // Tarraco, Hispania — the mines and the smiths that work them.
+    "hispanic_steel": (
+        name: "Hispanic gladius", slot: Some(RHand), price: 95, attack: 6, defense: 0, origin: Imported
+    ),
+    "silver_ingot": (
+        name: "Silver ingot", slot: None, price: 40, attack: 0, defense: 0, origin: Imported,
+    ),
+
+    // Massilia, Gaul — amber off the northern routes, and mail, which the
+    // Gauls invented and Rome adopted wholesale.
+    "amber_bead": (
+        name: "Amber bead", slot: None, price: 28, attack: 0, defense: 0, origin: Imported,
+    ),
+    "gaulish_mail": (
+        name: "Gaulish mail", slot: Some(Body), price: 120, attack: 0, defense: 5, origin: Imported
+    ),
+
+    // Carthago, Africa — ivory and hides off the caravan roads.
+    "ivory_charm": (
+        name: "Ivory charm", slot: None, price: 34, attack: 0, defense: 0, origin: Imported,
+    ),
+    "numidian_hide": (
+        name: "Numidian hide", slot: Some(Back), price: 85, attack: 0, defense: 3, origin: Imported
+    ),
+
+    // Alexandria, Egypt — glass, and the rods Mike listed as the Egyptian
+    // signature weapon.
+    "alabaster_vial": (
+        name: "Alabaster vial", slot: None, price: 45, attack: 0, defense: 0, origin: Imported,
+    ),
+    "scribes_rod": (
+        name: "Scribe's rod", slot: Some(LHand), price: 110, attack: 2, defense: 2, origin: Imported
+    ),
+
+    // --- Port tier ---
+    // Sold at Ostia and nowhere else. A port is where the good stuff lands
+    // first, and the walk east should buy you something Vicus structurally
+    // cannot: Marcus and Lucius sell what a frontier village can keep in stock,
+    // and this is what comes off a ship.
+    //
+    // Priced to hurt. Every one of these is more than the whole first season's
+    // takings, so reaching them is a trade-route problem, not a shopping trip.
+    "harpe_blade": (
+        name: "Harpe", slot: Some(RHand), price: 420, attack: 11, defense: 0, origin: Imported
+    ),
+    "lorica_segmentata": (
+        name: "Lorica segmentata", slot: Some(Body), price: 380, attack: 0, defense: 9, origin: Imported
+    ),
+    "galea_of_the_fleet": (
+        name: "Galea of the Fleet", slot: Some(Head), price: 240, attack: 0, defense: 6, origin: Imported
+    ),
+    "aspis_shield": (
+        name: "Bronze aspis", slot: Some(LHand), price: 260, attack: 0, defense: 7, origin: Imported
+    ),
+    "sea_wolf_mantle": (
+        name: "Sea-wolf mantle", slot: Some(Back), price: 300, attack: 1, defense: 6, origin: Imported
+    ),
+    "vambraces_of_the_tide": (
+        name: "Vambraces of the Tide", slot: Some(Wrists), price: 210, attack: 2, defense: 4, origin: Imported
+    ),
+
+    // --- Consumables ---
+    // Used from the inventory, then gone. Bosses guarantee one, which is the
+    // point: the reward for a hard fight should include the means to survive
+    // the next one, and before this a dungeon was a one-way trip whose only
+    // healing was walking all the way back to a bed.
+    "salve": (
+        name: "Field salve", slot: None, price: 18, attack: 0, defense: 0, restores: 12,
+    ),
+    "physicians_draught": (
+        name: "Physician's draught", slot: None, price: 45, attack: 0, defense: 0, restores: 30,
+    ),
+    // Magic, not meat. Dungeons dropped health and nothing else, so MP was a
+    // resource you spent on the way in and then did without — which quietly
+    // made every spell in the game a once-per-expedition button.
+    "clear_water": (
+        name: "Flask of clear water", slot: None, price: 22, attack: 0, defense: 0, restores_mp: 8,
+    ),
+    "lamp_oil": (
+        name: "Lamp oil, consecrated", slot: None, price: 55, attack: 0, defense: 0, restores_mp: 22,
+    ),
+    "mithraic_tincture": (
+        name: "Mithraic tincture", slot: None, price: 90, attack: 0, defense: 0, restores: 70, restores_mp: 30, origin: Imported,
+    ),
+
+    // --- Tools ---
+    // Not equipment and not a component: a key item. Carrying it is what lets
+    // you dig at the one place in Vicus where the ground gives.
+    "shovel": (name: "Iron shovel", slot: None, price: 0, attack: 0, defense: 0),
+
+    // --- Contraband ---
+    // Not evil — secret. These are goods that exist outside
+    // the magistrate's ledger, which is exactly why they're worth more and why
+    // buying them moves you toward the hidden.
+    "unstamped_silver": (
+        name: "Unstamped silver", slot: None, price: 70, attack: 0, defense: 0, origin: Imported,
+    ),
+    "sicarii_blade": (
+        name: "Sicarii blade", slot: Some(RHand), price: 130, attack: 7, defense: 0, origin: Imported
+    ),
+}

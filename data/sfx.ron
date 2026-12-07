@@ -1,0 +1,66 @@
+// Sound-effect bindings. The key is a game event name, passed to
+// audio::play("<key>"). Canonical key constants live in src/audio.rs so call
+// sites get a compile error on a typo — but which *file* an event plays, and
+// how loud, is decided here.
+//
+// Schema: HashMap<String, SfxDef>
+//   file:   filename in assets/sfx/. Must also be listed in audio::EMBEDDED,
+//           since sounds are embedded at compile time like every other asset.
+//   volume: 0.0 silent .. 1.0 as recorded. Optional, defaults to 1.0.
+//           Above 1.0 amplifies and will clip.
+//
+// An event with no entry here is simply silent, so it's fine to hook a call
+// site before the sound exists. A missing or undecodable file is reported at
+// startup and that one event goes silent — audio never stops the game booting.
+{
+    // --- Combat ---
+    // An ordinary exchange: a blow landed, nobody died, no warning fired. Last
+    // in the priority order, so it only sounds when nothing bigger happened.
+    "fight":           (file: "fight.wav"),
+    "enemy_defeated":  (file: "enemy_defeated.wav"),
+    // Suppresses enemy_defeated when both land in the same turn, so a mutual
+    // kill reads as "you died" rather than the two cues stacking.
+    "player_defeated": (file: "player_defeated.wav"),
+
+    // --- Story milestones ---
+    // Ostia gate opening and Cornelia's defeat. Both land on a kill turn, so
+    // this also outranks enemy_defeated rather than stacking with it.
+    "triumph":         (file: "triumph.wav"),
+
+    // --- Spells (one cue per spell, not a generic cast sound) ---
+    "cast_heal":       (file: "cast_heal.wav"),
+    "cast_heal_full":  (file: "cast_heal_full.wav"),
+
+    // --- Crafting ---
+    "forge_success":   (file: "forge_success.wav"),
+
+    // Springs when a Rumgagger tale turns out to be bait. Can't collide with
+    // item_acquired — a tale is either a reward or an ambush, never both.
+    "ambush":          (file: "ambush.wav"),
+
+    // --- Exploration ---
+    // Fires only on a Rumgagger tale cache, not on monster loot — that would
+    // collide with enemy_defeated on the same turn.
+    "item_acquired":   (file: "item_acquired.wav"),
+    "map_transition":  (file: "map_transition.wav"),
+    // Played instead of "coin" at the inn: the rest is the bigger beat, and
+    // stacking both would break the one-cue-per-turn rule.
+    "inn_rest":        (file: "inn_rest.wav"),
+
+    // --- Economy ---
+    // Shop purchases, pawnbroker sales, and Rumgagger drinks.
+    "coin":            (file: "coin.wav"),
+
+    // --- UI feedback ---
+    "menu_select":     (file: "menu_select.wav"),
+    "equip":           (file: "equip.wav"),
+    // Fires on every refusal: can't afford it, not enough MP, missing forge
+    // components, an unequippable item, an out-of-range menu number. The most
+    // frequent cue in the game, so keep it quiet — turn the volume down here
+    // rather than re-recording if it starts to grate.
+    "action_refused":  (file: "action_refused.wav"),
+
+    // --- Warnings ---
+    // Once per dip below a quarter HP, re-armed by healing back above it.
+    "low_health":      (file: "low_health.wav"),
+}

@@ -1,0 +1,463 @@
+// Monster definitions. Items in loot pools are referenced by key (see data/items.ron).
+//
+// Schema: see `entities::MonsterDefRaw`.
+//   - color: (r, g, b) in 0-255
+//   - loot.equipment_chance / component_chance: 0-100 percent
+//   - loot.equipment_level: feeds the affix-rarity roll in items::generate_random_item
+//   - Item references are strings looked up against data/items.ron at load time.
+[
+    (
+        key: "wolf",
+        glyph: 'w',
+        sprite: Some("wolf"),
+        color: (139, 90, 43),
+        hp: 8,
+        atk: 3,
+        def: 0,
+        loot: (
+            gold_min: 3,
+            gold_max: 7,
+            // Wild animals don't carry equipment per Mike's [6-22.rtf](design/6-22.rtf).
+            equipment_chance: 0,
+            equipment_level: 0,
+            equipment_pool: [],
+            component_chance: 45,
+            component_pool: ["wolf_fang", "brimstone", "salve"],
+            guaranteed_drops: [],
+        ),
+    ),
+    (
+        key: "dire_wolf",
+        glyph: 'W',
+        sprite: Some("dire_wolf"),
+        color: (160, 60, 40),
+        hp: 18,
+        atk: 5,
+        def: 2,
+        // Named, or holds a chamber. Killing it is progress, so it stays killed.
+        respawns: false,
+        loot: (
+            gold_min: 20,
+            gold_max: 40,
+            equipment_chance: 100,
+            equipment_level: 5,
+            equipment_pool: [
+                "iron_dagger", "short_sword", "leather_jerkin",
+                "wooden_shield", "iron_helm", "iron_bracers",
+            ],
+            component_chance: 75,
+            component_pool: [
+                "cut_ruby", "uncut_emerald", "moonstone", "meteorite_shard",
+                "platinum_sliver", "rune_of_strength", "rune_of_wards", "chipped_sapphire",
+            ],
+            guaranteed_drops: ["salve"],
+        ),
+    ),
+    (
+        key: "skeleton",
+        glyph: 's',
+        sprite: Some("skeleton"),
+        color: (220, 220, 200),
+        hp: 6,
+        atk: 2,
+        def: 1,
+        loot: (
+            gold_min: 1,
+            gold_max: 3,
+            equipment_chance: 0,
+            equipment_level: 0,
+            equipment_pool: [],
+            component_chance: 45,
+            component_pool: ["salve", "moonstone", "clear_water"],
+            guaranteed_drops: [],
+        ),
+    ),
+    (
+        key: "zombie",
+        glyph: 'z',
+        sprite: Some("zombie"),
+        color: (80, 130, 60),
+        hp: 12,
+        atk: 3,
+        def: 0,
+        loot: (
+            gold_min: 3,
+            gold_max: 7,
+            equipment_chance: 0,
+            equipment_level: 0,
+            equipment_pool: [],
+            component_chance: 45,
+            component_pool: ["salve", "brimstone"],
+            guaranteed_drops: [],
+        ),
+    ),
+    (
+        key: "vespera",
+        glyph: 'V',
+        // Palette-swap of cornelia_villain (same Crypts necromancy arc); the
+        // light-blue color tint here distinguishes Vespera from Cornelia's purple.
+        // Future: replace with bespoke wraith art, or use the 32x32 schwalke/Tiles38
+        // tile once a boss atlas exists.
+        sprite: Some("vespera"),
+        color: (180, 200, 240),
+        hp: 30,
+        atk: 6,
+        def: 3,
+        // Named, or holds a chamber. Killing it is progress, so it stays killed.
+        respawns: false,
+        loot: (
+            gold_min: 30,
+            gold_max: 60,
+            equipment_chance: 100,
+            equipment_level: 7,
+            equipment_pool: [
+                "short_sword", "leather_jerkin", "wooden_shield",
+                "iron_helm", "iron_bracers",
+            ],
+            component_chance: 100,
+            component_pool: ["cut_ruby", "moonstone", "rune_of_wards", "uncut_emerald", "lamp_oil"],
+            guaranteed_drops: ["cornelias_signet_ring", "mithraic_tincture"],
+        ),
+    ),
+    (
+        key: "cornelia_villain",
+        glyph: 'N',
+        sprite: Some("cornelia_villain"),
+        color: (140, 60, 180),
+        hp: 45,
+        atk: 8,
+        def: 5,
+        // Named, or holds a chamber. Killing it is progress, so it stays killed.
+        respawns: false,
+        loot: (
+            gold_min: 100,
+            gold_max: 200,
+            equipment_chance: 100,
+            equipment_level: 9,
+            equipment_pool: [
+                "iron_dagger", "short_sword", "bronze_axe",
+                "leather_jerkin", "iron_helm", "iron_bracers",
+            ],
+            component_chance: 100,
+            component_pool: [
+                "cut_ruby", "moonstone", "rune_of_strength",
+                "rune_of_wards", "meteorite_shard",
+            ],
+            guaranteed_drops: ["cornelias_grimoire", "mithraic_tincture"],
+        ),
+    ),
+    (
+        key: "rax",
+        glyph: 'W',
+        // Rax uses dire_wolf sprite with a pale fg tint (Mike's palette-swap-for-uniques trick).
+        sprite: Some("dire_wolf"),
+        color: (200, 200, 220),
+        hp: 30,
+        atk: 6,
+        def: 3,
+        // Named, or holds a chamber. Killing it is progress, so it stays killed.
+        respawns: false,
+        loot: (
+            gold_min: 50,
+            gold_max: 80,
+            equipment_chance: 100,
+            equipment_level: 7,
+            equipment_pool: [
+                "iron_dagger", "short_sword", "leather_jerkin",
+                "wooden_shield", "iron_helm", "leather_bracers",
+            ],
+            component_chance: 100,
+            component_pool: [
+                "cut_ruby", "moonstone", "rune_of_strength",
+                "rune_of_wards", "meteorite_shard",
+            ],
+            guaranteed_drops: ["physicians_draught"],
+        ),
+    ),
+    (
+        key: "sewer_rat",
+        glyph: 'r',
+        // No rat in Mike's art, so this borrows the wolf silhouette. The tint
+        // is chosen for *brightness* separation rather than hue: a colourblind
+        // player has to be able to tell a rat from a wolf, and hue alone won't
+        // do it. See the luminance test in entities.rs.
+        sprite: Some("wolf"),
+        color: (60, 50, 45),
+        hp: 4,
+        atk: 1,
+        def: 0,
+        loot: (
+            gold_min: 1,
+            gold_max: 3,
+            // Vermin carry nothing but what they've nested in.
+            equipment_chance: 0,
+            equipment_level: 0,
+            equipment_pool: [],
+            component_chance: 30,
+            component_pool: ["brimstone", "salve"],
+            guaranteed_drops: [],
+        ),
+    ),
+    (
+        key: "smuggler",
+        glyph: 's',
+        sprite: Some("npc_man_blue"),   // placeholder: a person, not a beast
+        color: (110, 60, 40),
+        hp: 14,
+        atk: 4,
+        def: 1,
+        loot: (
+            gold_min: 12,
+            gold_max: 25,
+            // Smugglers are people with gear — the first humanoid enemy the
+            // player meets, and the first reliable mid-tier equipment source
+            // outside the Crypts.
+            equipment_chance: 80,
+            equipment_level: 4,
+            equipment_pool: [
+                "iron_dagger", "short_sword", "leather_jerkin",
+                "wooden_shield", "leather_bracers",
+            ],
+            component_chance: 40,
+            component_pool: ["pearl_of_the_deep", "platinum_sliver"],
+            guaranteed_drops: [],
+        ),
+    ),
+    (
+        key: "harbor_brute",
+        glyph: 'B',
+        sprite: Some("dire_wolf"),  // placeholder silhouette
+        // Three monsters share this silhouette (dire wolf, Rax, the brute),
+        // so the brute has to sit in the *gap* between the other two values:
+        // the wolf is dark, Rax is Mike's pale palette-swap, this is mid. That
+        // it's this fiddly is the argument for the brute getting its own tile.
+        // See the luminance test in entities.rs.
+        color: (100, 150, 165),
+        hp: 28,
+        atk: 6,
+        def: 2,
+        // Named, or holds a chamber. Killing it is progress, so it stays killed.
+        respawns: false,
+        loot: (
+            gold_min: 40,
+            gold_max: 70,
+            equipment_chance: 100,
+            equipment_level: 6,
+            equipment_pool: [
+                "short_sword", "bronze_axe", "leather_jerkin",
+                "iron_helm", "wooden_shield", "iron_bracers",
+            ],
+            component_chance: 100,
+            component_pool: [
+                "pearl_of_the_deep", "eagles_talon",
+                "platinum_sliver", "rune_of_strength",
+            ],
+            guaranteed_drops: ["physicians_draught"],
+        ),
+    ),
+    (
+        key: "brigand",
+        glyph: 'b',
+        sprite: Some("brigand"),
+        color: (255, 255, 255),
+        hp: 11,
+        atk: 4,
+        def: 1,
+        loot: (
+            gold_min: 8,
+            gold_max: 18,
+            // Road robbers carry what they last took off someone. Pitched up
+            // from a starter pool: a brigand who has worked a road for a season
+            // is carrying better than a wooden club, and the fight is worth
+            // more than the cold camp next to it.
+            equipment_chance: 70,
+            equipment_level: 5,
+            equipment_pool: [
+                "iron_dagger", "short_sword", "leather_jerkin", "iron_helm",
+                "wooden_shield", "leather_bracers",
+            ],
+            component_chance: 40,
+            component_pool: ["brimstone", "wolf_fang", "salve"],
+            guaranteed_drops: [],
+        ),
+    ),
+    (
+        key: "great_bear",
+        glyph: 'B',
+        sprite: Some("great_bear"),
+        // Mike drew a bear. It was sitting unused in schwalke.tsp while this
+        // rendered a brown dire wolf.
+        color: (255, 255, 255),
+        // Deliberately out of scale with anything else in the game. She is not
+        // a fight the early player wins; she is a reason to leave.
+        //
+        // Raised hard when the wood stopped producing a queue of her. There
+        // used to be one bear per bout of pressure, so walking west meant
+        // meeting four or five in a row and each one only had to be survivable.
+        // Now there is exactly one bear in that wood, she does not respawn, and
+        // she does not stop following you — so she can be, and should be, the
+        // most dangerous thing in the game by a distance. A late player with
+        // forged gear and a full spellbook can take her, and gets paid for it.
+        hp: 120,
+        atk: 18,
+        def: 9,
+        // Named, or holds a chamber. Killing it is progress, so it stays killed.
+        respawns: false,
+        loot: (
+            gold_min: 0,
+            gold_max: 0,   // she is an animal; she carries no purse
+            equipment_chance: 0,
+            equipment_level: 0,
+            equipment_pool: [],
+            component_chance: 100,
+            component_pool: ["meteorite_shard", "platinum_sliver", "cut_ruby"],
+            // No purse — she is an animal — so the reward is forge material,
+            // which is worth more anyway: this is a pile of what Nikias asks
+            // for. Killing her is a late-game decision and it should fund one.
+            guaranteed_drops: ["mithraic_tincture", "meteorite_shard", "platinum_sliver"],
+        ),
+    ),
+    (
+        // The barrow's mid-boss. Holds the hall at the east end of the top
+        // rank: reachable within a few minutes of walking in, and not
+        // survivable for a while after that. Finding out which is the fight.
+        key: "barrow_wight",
+        glyph: 'W',
+        sprite: Some("barrow_wight"),
+        color: (235, 240, 245),
+        hp: 34,
+        atk: 8,
+        def: 4,
+        // Named, or holds a chamber. Killing it is progress, so it stays killed.
+        respawns: false,
+        loot: (
+            gold_min: 45,
+            gold_max: 90,
+            equipment_chance: 100,
+            equipment_level: 6,
+            equipment_pool: ["iron_helm", "leather_jerkin", "wooden_shield", "short_sword"],
+            component_chance: 70,
+            component_pool: ["moonstone", "uncut_emerald", "rune_of_wards", "lamp_oil"],
+            guaranteed_drops: ["physicians_draught"],
+        ),
+    ),
+    (
+        // What is buried here. At the bottom of the map, behind the deepest
+        // run of tunnels, with a wight either side of him.
+        key: "barrow_lord",
+        glyph: 'L',
+        sprite: Some("barrow_lord"),
+        color: (150, 140, 190),
+        hp: 70,
+        atk: 12,
+        def: 7,
+        // Named, or holds a chamber. Killing it is progress, so it stays killed.
+        respawns: false,
+        loot: (
+            gold_min: 180,
+            gold_max: 320,
+            equipment_chance: 100,
+            equipment_level: 9,
+            equipment_pool: ["eagles_talon", "dragonscale_cloak", "iron_bracers"],
+            component_chance: 100,
+            component_pool: ["meteorite_shard", "platinum_sliver", "cut_ruby", "lamp_oil"],
+            guaranteed_drops: ["mithraic_tincture", "mithraic_tincture"],
+        ),
+    ),
+    (
+        // Filler with a different shape to it — low, slow, and not a person.
+        key: "grave_slime",
+        glyph: 's',
+        sprite: Some("grave_slime"),
+        color: (120, 200, 110),
+        hp: 12,
+        atk: 4,
+        def: 3,
+        loot: (
+            gold_min: 2,
+            gold_max: 9,
+            equipment_chance: 0,
+            equipment_level: 0,
+            equipment_pool: [],
+            component_chance: 55,
+            component_pool: ["brimstone", "moonstone", "salve", "clear_water"],
+            guaranteed_drops: [],
+        ),
+    ),
+    (
+        // The den's alpha. Pale where the pack is brown, so she reads apart
+        // from her own wolves by brightness rather than hue.
+        key: "wolf_matriarch",
+        glyph: 'M',
+        sprite: Some("wolf_matriarch"),
+        color: (245, 245, 250),
+        hp: 55,
+        atk: 11,
+        def: 5,
+        // Named, or holds a chamber. Killing it is progress, so it stays killed.
+        respawns: false,
+        loot: (
+            gold_min: 0,
+            gold_max: 0,   // an animal, like the bear
+            equipment_chance: 0,
+            equipment_level: 0,
+            equipment_pool: [],
+            component_chance: 100,
+            component_pool: ["moonstone", "uncut_emerald", "platinum_sliver"],
+            guaranteed_drops: ["physicians_draught", "moonstone"],
+        ),
+    ),
+    (
+        // What is under the cliff. Drawn as a 2x2 block — the only thing in the
+        // game bigger than one tile — so you can see what you have walked into
+        // from the far side of the hall, and still have time to walk back out.
+        //
+        // Nothing about it is scaled to the player. It is roughly twice the
+        // bear, and the bear is already the hardest thing above ground.
+        key: "undercroft",
+        glyph: 'U',
+        sprite: Some("huge_undercroft"),
+        huge: true,
+        respawns: false,
+        color: (255, 255, 255),
+        hp: 240,
+        atk: 26,
+        def: 14,
+        loot: (
+            gold_min: 400,
+            gold_max: 700,
+            equipment_chance: 100,
+            equipment_level: 12,
+            equipment_pool: ["harpe_blade", "lorica_segmentata", "aspis_shield", "sea_wolf_mantle"],
+            component_chance: 100,
+            component_pool: ["pearl_of_the_deep", "meteorite_shard", "platinum_sliver"],
+            guaranteed_drops: [
+                "mithraic_tincture", "mithraic_tincture",
+                "pearl_of_the_deep", "meteorite_shard",
+            ],
+        ),
+    ),
+    (
+        // Its household. Fast, numerous, and each one on its own is about a
+        // dire wolf — which is the point: the fissure's first room is a
+        // legible sentence, and the sentence is "leave".
+        key: "cliff_haunt",
+        glyph: 'h',
+        sprite: Some("barrow_wight"),
+        color: (190, 160, 255),
+        respawns: false,
+        hp: 44,
+        atk: 14,
+        def: 6,
+        loot: (
+            gold_min: 30,
+            gold_max: 70,
+            equipment_chance: 60,
+            equipment_level: 8,
+            equipment_pool: ["iron_helm", "iron_bracers", "wooden_shield"],
+            component_chance: 80,
+            component_pool: ["moonstone", "uncut_emerald", "meteorite_shard", "salve", "lamp_oil"],
+            guaranteed_drops: [],
+        ),
+    ),
+]

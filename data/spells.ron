@@ -1,0 +1,32 @@
+// Spells, by sphere.
+//
+// The gods pair Righteous against Sinister, so the spheres
+// do too: Holy and Shadow are the same reach into the same power from opposite
+// ends. Who will teach you which depends on how you've been carrying yourself —
+// see State::learn_sphere. No character walks both roads.
+//
+// Healing sits outside the pairing. Mending a body is neither open nor secret,
+// which is why everyone starts knowing how.
+(
+    starting: [
+        (name: "Mend",    sphere: Healing, mp_cost: 2,  effect: Heal(amount: 5)),
+        (name: "Heal",    sphere: Healing, mp_cost: 6,  effect: Heal(amount: 15)),
+        (name: "Restore", sphere: Healing, mp_cost: 15, effect: HealFull),
+    ],
+    // Taught at the temple of Mithras. Light, reach, and no apology for either.
+    holy: [
+        (name: "Sunlance",  sphere: Holy, mp_cost: 5,  effect: Strike(amount: 8, range: 5)),
+        (name: "Pyre",      sphere: Holy, mp_cost: 12, effect: Strike(amount: 18, range: 4)),
+        // Rank 11. The sky does the work, and it does not check its footing.
+        (name: "Judgement", sphere: Holy, mp_cost: 22, effect: Strike(amount: 34, range: 6)),
+    ],
+    // Offered on the road, by women who tend a fire that burns the wrong colour.
+    // Longer reach, less of it seen coming.
+    shadow: [
+        (name: "Withering", sphere: Shadow, mp_cost: 5,  effect: Strike(amount: 7, range: 7)),
+        (name: "Unmaking",  sphere: Shadow, mp_cost: 12, effect: Strike(amount: 17, range: 6)),
+        // Rank 11. Less of it than Judgement, from twice as far, and nothing
+        // ever sees where it came from.
+        (name: "Erasure",   sphere: Shadow, mp_cost: 22, effect: Strike(amount: 30, range: 10)),
+    ],
+)

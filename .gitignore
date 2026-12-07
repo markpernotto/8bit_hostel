@@ -1,0 +1,17 @@
+# Cargo build output. No leading slash: this must match the workspaces under
+# tools/ as well as the root one. Those emit .d dependency files containing
+# absolute paths from whoever's machine last built them, so committing them
+# guarantees a spurious diff for every other contributor.
+target/
+
+.DS_Store
+
+.idea/
+.vscode/
+*.swp
+*.swo
+
+.env
+*.local
+
+.hostel-save.json
