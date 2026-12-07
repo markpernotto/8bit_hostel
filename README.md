@@ -4,8 +4,6 @@ A turn-based, party-based RPG set around 100 AD.
 
 Originally designed in 1999–2003 by **Mark Pernotto**, **Mike Schwalke**, and **James** — three friends who never quite got around to finishing it. Revived in 2026, partly to finish what we started, partly in memory of Mike (passed ~2008).
 
-> 2026-05 — James is being invited back into the project. If you're him: welcome home. Start with the [Design corpus](#the-design-corpus) and [For new contributors](#for-new-contributors) sections below.
-
 ## Status
 
 **Phase 33 — Dungeons, and a life to spend in them.** Hostel renders with Mike Schwalke's hand-drawn 16×16 pixel art, extracted from Tile Studio project files (`.tsp`) recovered in May 2026. The atlas in `assets/tiles.png` holds **57 entries curated from a 305-tile extraction** — 54 keys, one of which is packed as four quadrants for the game's only 2x2 sprite.
