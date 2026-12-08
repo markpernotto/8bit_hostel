@@ -280,8 +280,8 @@ test asserts the data versions are byte-identical to the builders they replaced.
 Once Rust is installed:
 
 ```sh
-git clone <repo-url>
-cd hostel
+git clone https://github.com/markpernotto/8bit_hostel.git
+cd 8bit_hostel
 cargo run
 ```
 
@@ -380,20 +380,16 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source ~/.cargo/env
 ```
 
-**4. Authenticate to GitHub.** The repo is private, so cloning needs auth. The GitHub CLI is the smoothest route — browser-based, no token handling:
+**4. Clone the repo:**
 
 ```sh
-sudo apt install -y gh
-gh auth login        # GitHub.com → HTTPS → Login with a web browser
-gh repo clone markpernotto/hostel
+git clone https://github.com/markpernotto/8bit_hostel.git
 ```
-
-Fallback if you'd rather use git directly: `git clone https://github.com/markpernotto/hostel.git`, and when prompted for a password paste a [Personal Access Token](https://github.com/settings/tokens) (your account password won't work for HTTPS git).
 
 **5. Build and run:**
 
 ```sh
-cd hostel
+cd 8bit_hostel
 cargo run
 ```
 
