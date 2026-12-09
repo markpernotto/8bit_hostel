@@ -2,7 +2,7 @@
 
 A turn-based, party-based RPG set around 100 AD.
 
-Originally designed in 1999–2003 by **Mark Pernotto**, **Mike Schwalke**, and **James** — three friends who never quite got around to finishing it. Revived in 2026, partly to finish what we started, partly in memory of Mike (passed ~2008).
+Originally designed in 1999–2003 by **Mark Pernotto**, **Mike Schwalke**, and **James Stewart** — three friends who never quite got around to finishing it. Revived in 2026, partly to finish what we started, partly in memory of Mike (passed ~2008).
 
 ## Status
 
